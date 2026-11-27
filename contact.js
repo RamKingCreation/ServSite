@@ -1,5 +1,5 @@
 // Apna WhatsApp number yahan daalo (country code ke saath, bina + ke)
-const WHATSAPP_NUMBER = "917070707070";
+const WHATSAPP_NUMBER = "917070577569";
 
 const form = document.getElementById("contactForm");
 const msgBox = document.getElementById("formMsg");

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | ServSite</title>
+  <link rel="stylesheet" href="../CSS/contact.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-box">S</span>
+      <span class="logo-text">ServSite</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
+
+    <nav class="nav-right" id="navRight">
+      <ul class="nav-links">
+        <li><a href="../HTML/index.html">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="../HTML/about.html">About</a></li>
+        <li><a href="../HTML/Contact.html" class="active">Contact Us</a></li>
+      </ul>
+      <input type="text" id="searchBox" class="search" placeholder="What are you Looking for...">
+      <a href="../HTML/login.html" class="btn-primary login-btn">Login</a>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <section class="intro">
+      <h1>Contact Us</h1>
+      <p>Koi sawal ya problem hai? Hume message karein, hum jaldi reply karenge.</p>
+    </section>
+
+    <section class="contact-grid">
+
+      <div class="glass info-card">
+        <h2>Get in Touch</h2>
+
+        <div class="info-item">
+          <div class="icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:+919508907224">+91 70705 77569</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:support@servsite.com">supportservsite@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>Muzaffarpur, Bihar, India</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="icon">🕒</div>
+          <div>
+            <h4>Support</h4>
+            <p>24/7 Customer Support</p>
+          </div>
+        </div>
+
+        <a id="waBtn" class="btn-primary wa-btn" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+
+      <div class="glass form-card">
+        <h2>Send a Message</h2>
+
+        <form id="contactForm" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" placeholder="Enter your name">
+            </div>
+            <div class="field">
+              <label for="mobile">Mobile Number</label>
+              <input type="tel" id="mobile" placeholder="10-digit mobile number" maxlength="10" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="email">Email (optional)</label>
+              <input type="email" id="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="service">Service</label>
+              <select id="service">
+                <option value="General Query">General Query</option>
+                <option>Doctor</option>
+                <option>Plumber</option>
+                <option>Electrician</option>
+                <option>Tutor</option>
+                <option>Cleaner</option>
+                <option>Mechanic</option>
+                <option>Automobiles</option>
+                <option>Make-up Artist</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Describe your problem or question..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary submit-btn">Send Message</button>
+          <p id="formMsg" class="form-msg" role="status"></p>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>&copy;2026 ServSite. All Rights Reserved.</footer>
+
+  <script src="../JavaScript/contact.js"></script>
+</body>
+</html>

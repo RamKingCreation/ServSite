@@ -174,7 +174,7 @@ document.getElementById('signupForm').addEventListener('submit', (e) => {
         phone: "Not Provided", // Ya agar phone field ho toh wahan se le sakte hain
         password: password,
         role: selectedRole,
-        profileImg: "../images/ramupload.jpg"
+        profileImg: "../images/suhani.jpeg"
     };
 
     users.push(newUser);
@@ -183,7 +183,12 @@ document.getElementById('signupForm').addEventListener('submit', (e) => {
     localStorage.setItem("servsite_current_user", JSON.stringify(newUser));
 
     alert("Account created successfully!");
-    window.location.href = "customer.html";
+    //window.location.href = "customer.html";
+    if (user.role === "provider") {
+        window.location.href = "provider.html";
+    } else {
+        window.location.href = "customer.html";
+    }
 });
 
 

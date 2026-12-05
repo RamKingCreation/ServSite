@@ -4,211 +4,1170 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Customer Dashboard | ServSite</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="customer.css" />
-    <link rel="shortcut icon" href="TransparentLogo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../CSS/style.css" />
+    <link rel="stylesheet" href="../CSS/customer.css" />
+    <link rel="shortcut icon" href="../images/TransparentLogo.png" type="image/x-icon" />
   </head>
   <body>
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- AUTHENTICATION OVERLAY (Shown if not logged in) -->
+    <div class="auth-overlay" id="authOverlay">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <span class="logo-icon">S</span>
+          <span>ServSite</span>
+        </div>
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your customer dashboard, bookings, and profile.</p>
+
+        <form id="loginStep1Form" class="auth-form">
+          <div class="modern-field">
+            <label for="authName">Full Name</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="authName" placeholder="e.g. Rahul Sharma" required />
+            </div>
+          </div>
+          <div class="modern-field">
+            <label for="authEmail">Email Address</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="authEmail" placeholder="rahul@example.com" required />
+            </div>
+          </div>
+          <div class="modern-field">
+            <label for="authPhone">Mobile Number</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input
+                type="tel"
+                id="authPhone"
+                inputmode="numeric"
+                maxlength="10"
+                placeholder="10-digit mobile number"
+                required
+              />
+            </div>
+          </div>
+          <button type="submit" class="btn primary-glow-btn full-width">
+            Continue with OTP <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <form id="loginStep2Form" class="auth-form" style="display: none;">
+          <p class="otp-info">
+            OTP sent to <strong id="displayPhone">+91 XXXXXXXXXX</strong>
+            <a href="#" id="changePhone" class="inline-link">Change</a>
+          </p>
+          <div class="modern-field">
+            <label for="authOtp">Enter 6-Digit OTP (Demo: 123456)</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-shield-halved"></i>
+              <input
+                type="text"
+                id="authOtp"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="123456"
+                required
+              />
+            </div>
+          </div>
+          <button type="submit" class="btn primary-glow-btn full-width">
+            Verify &amp; Login <i class="fa-solid fa-check"></i>
+          </button>
+        </form>
+
+        <div class="auth-footer-note">
+          <a href="login.html" class="inline-link">Go to main login page</a>
+        </div>
+      </div>
+    </div>
 
     <!-- MAIN DASHBOARD WRAPPER -->
-    <div class="dashboard-container">
-      
+    <div class="dashboard-container" id="dashboardContainer">
       <!-- LEFT SIDEBAR -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-          <a href="index.html" class="logo">
+          <a href="../HTML/index.html" class="logo">
             <span class="logo-icon">S</span>
             <span>ServSite</span>
           </a>
-          <i class="fa-solid fa-xmark sidebar-close" id="sidebarClose"></i>
+          <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
 
         <div class="user-profile-summary">
-          <img src="ramupload.jpg" alt="User" id="sidebarUserImg" />
-          <h4 id="sidebarUserName">Loading...</h4>
-          <p id="sidebarUserEmail">loading@gmail.com</p>
+          <div class="avatar-circle avatar-lg" id="sidebarAvatarWrap">
+            <div class="avatar-fallback" id="sidebarAvatarFallback">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <img alt="User" id="sidebarUserImg" style="display: none;" />
+            <span class="online-dot" title="Online"></span>
+          </div>
+          <h4 id="sidebarUserName">Guest User</h4>
+          <p id="sidebarUserEmail">Please sign in</p>
+          <span class="member-badge"><i class="fa-solid fa-crown"></i> Verified Customer</span>
         </div>
 
         <ul class="sidebar-menu">
-          <li><a href="#" class="menu-link active" data-target="section-browse"><i class="fa-solid fa-compass"></i> Browse & Book</a></li>
-          <li><a href="#" class="menu-link" data-target="section-bookings"><i class="fa-solid fa-calendar-check"></i> My Bookings & Track</a></li>
-          <li><a href="#" class="menu-link" data-target="section-profile"><i class="fa-solid fa-user"></i> My Profile</a></li>
-          <li><a href="#" class="menu-link" data-target="section-support"><i class="fa-solid fa-headset"></i> Complaint / Support</a></li>
-          <li><a href="#" class="menu-link" data-target="section-settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
-          <li><a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+          <li>
+            <a href="#" class="menu-link active" data-target="section-browse">
+              <i class="fa-solid fa-compass"></i>
+              <span>Browse &amp; Book</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-link" data-target="section-bookings">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>My Bookings</span>
+              <span class="nav-pill" id="bookingsCountPill">1</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-link" data-target="section-profile">
+              <i class="fa-solid fa-user-pen"></i>
+              <span>My Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-link" data-target="section-support">
+              <i class="fa-solid fa-headset"></i>
+              <span>Support &amp; Help</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-link" data-target="section-settings">
+              <i class="fa-solid fa-sliders"></i>
+              <span>Settings</span>
+            </a>
+          </li>
         </ul>
+
+        <div class="sidebar-footer">
+          <a href="#" id="logoutBtn" class="logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </a>
+        </div>
       </aside>
 
       <!-- MAIN CONTENT AREA -->
       <main class="main-content">
-        
+        <!-- TOPBAR -->
         <header class="dash-topbar">
-          <div class="menu-toggle" id="menuToggle">
-            <i class="fa-solid fa-bars"></i>
+          <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="location-badge">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="currentLocText">Detecting location...</span>
+              <button id="refreshLocBtn" title="Update Location" aria-label="Refresh Location">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            </div>
           </div>
-          <div class="location-badge">
-            <i class="fa-solid fa-location-dot" style="color:#49d6ff;"></i>
-            <span id="currentLocText">Detecting location...</span>
-            <button id="refreshLocBtn" title="Update Location"><i class="fa-solid fa-rotate-right"></i></button>
-          </div>
-          <div class="dash-user-info">
-            <span id="topUserName">User</span>
-            <img src="ramupload.jpg" alt="User" id="topUserImg" />
+
+          <div class="topbar-right">
+            <button class="icon-pill-btn" id="quickSettingsBtn" title="Settings">
+              <i class="fa-solid fa-gear"></i>
+            </button>
+            <div class="dash-user-info" id="topbarProfileTrigger" title="Go to Profile">
+              <div class="user-text-meta">
+                <span id="topUserName">User</span>
+                <small id="topUserStatus">Customer</small>
+              </div>
+              <div class="avatar-circle avatar-sm" id="topAvatarWrap">
+                <div class="avatar-fallback" id="topAvatarFallback">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <img alt="User" id="topUserImg" style="display: none;" />
+              </div>
+            </div>
           </div>
         </header>
 
         <!-- SECTION 1: BROWSE & SEARCH SERVICES -->
         <section class="dash-section active" id="section-browse">
+          <!-- KPI STATS ROW -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon cyan"><i class="fa-solid fa-bolt"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Active Bookings</span>
+                <h3 id="statActiveBookings">1</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon mint"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Completed</span>
+                <h3 id="statCompletedBookings">4</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon gold"><i class="fa-solid fa-coins"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Reward Points</span>
+                <h3 id="statRewardPoints">250 pts</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon violet"><i class="fa-solid fa-shield-heart"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Profile Status</span>
+                <h3 id="statProfilePct">40%</h3>
+              </div>
+            </div>
+          </div>
+
           <div class="section-banner">
+            <span class="banner-tag"><i class="fa-solid fa-sparkles"></i> Instant Local Experts</span>
             <h1>Find Trusted Local Services</h1>
-            <p>Connect with verified professionals instantly in your area</p>
+            <p>Connect with background-verified professionals near you in minutes</p>
             <div class="search-box-large">
               <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" id="customerSearchInput" placeholder="Search doctor, plumber, electrician..." />
+              <input
+                type="text"
+                id="customerSearchInput"
+                placeholder="Search doctor, plumber, electrician, AC repair..."
+              />
+              <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div class="category-chips" id="categoryChips">
+              <button class="chip active" data-category="all">All Services</button>
+              <button class="chip" data-category="repair">Home Repair</button>
+              <button class="chip" data-category="health">Healthcare</button>
+              <button class="chip" data-category="education">Education</button>
+              <button class="chip" data-category="cleaning">Cleaning</button>
             </div>
           </div>
 
           <div class="services-category-grid" id="customerServiceGrid">
-            <div class="service-card-item" data-service="electrician" data-price="₹299 onwards">
-              <img src="electrician.jpeg" alt="Electrician">
+            <div
+              class="service-card-item"
+              data-service="electrician"
+              data-category="repair"
+              data-price="₹299 onwards"
+            >
+              <div class="service-card-badge">Popular</div>
+              <img src="../images/electrician.jpeg" alt="Electrician" />
               <h3>Electrician</h3>
-              <p>Wiring, appliance & power repair</p>
-              <span class="price-tag">Est. ₹299+</span>
-              <button class="btn book-trigger-btn">Book Now</button>
+              <p>Wiring, fan, inverter &amp; appliance repair</p>
+              <div class="service-meta-row">
+                <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.8</span>
+                <span class="price-tag">Est. ₹299+</span>
+              </div>
+              <button class="btn primary-glow-btn book-trigger-btn">Book Now</button>
             </div>
-            <div class="service-card-item" data-service="plumber" data-price="₹249 onwards">
-              <img src="plumber.jpeg" alt="Plumber">
+
+            <div
+              class="service-card-item"
+              data-service="plumber"
+              data-category="repair"
+              data-price="₹249 onwards"
+            >
+              <img src="../images/plumber.jpeg" alt="Plumber" />
               <h3>Plumber</h3>
-              <p>Leaking pipes, taps & drainage</p>
-              <span class="price-tag">Est. ₹249+</span>
-              <button class="btn book-trigger-btn">Book Now</button>
+              <p>Leaking pipes, taps, tank &amp; drainage</p>
+              <div class="service-meta-row">
+                <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.7</span>
+                <span class="price-tag">Est. ₹249+</span>
+              </div>
+              <button class="btn primary-glow-btn book-trigger-btn">Book Now</button>
             </div>
-            <div class="service-card-item" data-service="doctor" data-price="₹499 consultation">
-              <img src="doctor.jpeg" alt="Doctor">
+
+            <div
+              class="service-card-item"
+              data-service="doctor"
+              data-category="health"
+              data-price="₹499 consultation"
+            >
+              <div class="service-card-badge">Verified</div>
+              <img src="../images/doctor.jpeg" alt="Doctor" />
               <h3>Doctor</h3>
-              <p>Consult verified physicians</p>
-              <span class="price-tag">Est. ₹499+</span>
-              <button class="btn book-trigger-btn">Book Now</button>
+              <p>Home visit &amp; online physician consults</p>
+              <div class="service-meta-row">
+                <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.9</span>
+                <span class="price-tag">Est. ₹499+</span>
+              </div>
+              <button class="btn primary-glow-btn book-trigger-btn">Book Now</button>
             </div>
-            <div class="service-card-item" data-service="tutor" data-price="₹399/session">
-              <img src="teacher.jpeg" alt="Tutor">
+
+            <div
+              class="service-card-item"
+              data-service="tutor"
+              data-category="education"
+              data-price="₹399/session"
+            >
+              <img src="../images/teacher.jpeg" alt="Tutor" />
               <h3>Tutor</h3>
-              <p>Home & online expert tuition</p>
-              <span class="price-tag">Est. ₹399/s</span>
-              <button class="btn book-trigger-btn">Book Now</button>
+              <p>Home &amp; online subject expert tuition</p>
+              <div class="service-meta-row">
+                <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.8</span>
+                <span class="price-tag">Est. ₹399/s</span>
+              </div>
+              <button class="btn primary-glow-btn book-trigger-btn">Book Now</button>
             </div>
+          </div>
+
+          <div class="empty-state" id="noServicesFound" style="display: none;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h4>No matching services found</h4>
+            <p>Try searching another keyword or reset the category filter.</p>
           </div>
         </section>
 
         <!-- SECTION 2: MY BOOKINGS -->
         <section class="dash-section" id="section-bookings">
-          <h2>My Active & Past Bookings</h2>
-          <div class="bookings-list-container">
-            <div class="booking-item-card active-booking">
-              <div class="booking-header-row">
-                <h3>Electrician - Fan Repair</h3>
-                <span class="status-badge in-progress">In Progress</span>
-              </div>
-              <p class="provider-info-text"><i class="fa-solid fa-user-gear"></i> Assigned Provider: <strong>Amit Sharma</strong> (4.8 ⭐)</p>
-              <p class="booking-meta"><i class="fa-solid fa-calendar"></i> Date: Today, 11:30 AM | <i class="fa-solid fa-indian-rupee-sign"></i> 299</p>
-              <div class="booking-action-buttons">
-                <button class="btn outline-btn" id="callProviderBtn"><i class="fa-solid fa-phone"></i> Call Provider</button>
-                <button class="btn outline-btn" id="chatProviderBtn"><i class="fa-solid fa-comments"></i> Live Chat</button>
-              </div>
+          <div class="section-header-flex">
+            <div>
+              <h2>My Active &amp; Past Bookings</h2>
+              <p class="section-subtitle">Track live service status and connect with your provider</p>
             </div>
+            <div class="booking-filter-tabs" id="bookingFilterTabs">
+              <button class="filter-tab active" data-status="all">All</button>
+              <button class="filter-tab" data-status="in-progress">In Progress</button>
+              <button class="filter-tab" data-status="completed">Completed</button>
+            </div>
+          </div>
+
+          <div class="bookings-list-container" id="bookingsListContainer">
+            <!-- Populated dynamically + default active booking -->
           </div>
         </section>
 
-        <!-- SECTION 3: PROFILE (With Image Upload & Fixed Details) -->
+        <!-- SECTION 3: ADVANCED PROFILE -->
         <section class="dash-section" id="section-profile">
-          <h2>Customer Profile</h2>
-          <div class="profile-card-box">
-            <div class="profile-avatar-row">
-              <img src="ramupload.jpg" alt="Profile" id="profileImgDisplay" />
-              <div>
-                <h3 id="profileNameDisplay">User Name</h3>
-                <p id="profileEmailDisplay">user@gmail.com</p>
+          <div class="section-header-flex">
+            <div>
+              <h2>Customer Profile</h2>
+              <p class="section-subtitle">
+                Manage your personal details, circular avatar, and saved addresses
+              </p>
+            </div>
+            <div class="completion-pill">
+              <span>Profile Completion</span>
+              <strong id="profileCompletionPct">40%</strong>
+            </div>
+          </div>
+
+          <!-- Profile Completion Progress Bar -->
+          <div class="profile-progress-card">
+            <div class="progress-header">
+              <span><i class="fa-solid fa-chart-line"></i> Complete your profile for faster bookings</span>
+              <span id="profileCompletionText">4 of 8 fields completed</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="profileProgressFill" style="width: 40%;"></div>
+            </div>
+          </div>
+
+          <div class="profile-layout-grid">
+            <!-- LEFT: MODERN PHOTO UPLOAD CARD -->
+            <div class="profile-card-box photo-upload-card">
+              <h3><i class="fa-solid fa-camera-retro"></i> Profile Photo</h3>
+              <p class="muted-text">
+                Any image resolution automatically crops into a crisp circle.
+              </p>
+
+              <div class="modern-avatar-stage">
+                <div
+                  class="avatar-circle avatar-xl interactive-avatar"
+                  id="profileAvatarWrap"
+                  title="Click to upload photo"
+                >
+                  <div class="avatar-fallback" id="profileAvatarFallback">
+                    <i class="fa-solid fa-user"></i>
+                  </div>
+                  <img alt="Profile" id="profileImgDisplay" style="display: none;" />
+                  <div class="avatar-hover-overlay">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Update</span>
+                  </div>
+                </div>
+
+                <div class="profile-identity-meta">
+                  <h3 id="profileNameDisplay">User Name</h3>
+                  <p id="profileEmailDisplay">user@gmail.com</p>
+                  <div class="verified-badges-row">
+                    <span class="v-badge"><i class="fa-solid fa-circle-check"></i> Email Active</span>
+                    <span class="v-badge" id="phoneVerifiedBadge" style="display: none;">
+                      <i class="fa-solid fa-phone-volume"></i> Phone Added
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Modern Drag & Drop Zone -->
+              <div class="photo-dropzone" id="photoDropzone">
+                <input type="file" id="profileImageInput" accept="image/*" hidden />
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <p><strong>Click to upload</strong> or drag &amp; drop</p>
+                <span>PNG, JPG, WEBP (Any resolution supported)</span>
+              </div>
+
+              <div class="photo-actions-row">
+                <button type="button" class="btn outline-btn" id="triggerPhotoUploadBtn">
+                  <i class="fa-solid fa-image"></i> Choose Photo
+                </button>
+                <button
+                  type="button"
+                  class="btn outline-btn"
+                  id="adjustPhotoBtn"
+                  style="display: none;"
+                >
+                  <i class="fa-solid fa-crop-simple"></i> Adjust
+                </button>
+                <button
+                  type="button"
+                  class="btn danger-outline-btn"
+                  id="removePhotoBtn"
+                  style="display: none;"
+                >
+                  <i class="fa-solid fa-trash-can"></i> Remove
+                </button>
               </div>
             </div>
-            <form id="profileUpdateForm" class="profile-form">
-              <div class="input-group">
-                <input type="file" id="profileImageInput" accept="image/*" style="background:rgba(255,255,255,0.06); padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); width:100%; color:#fff; font-size:13px;" />
-                <label style="top: -10px; font-size: 11px; color: #67f7d4;">Change Profile Picture</label>
-              </div>
-              <div class="input-group">
-                <input type="text" id="profName" required />
-                <label>Full Name</label>
-              </div>
-              <div class="input-group">
-                <input type="email" id="profEmail" required />
-                <label>Email Address</label>
-              </div>
-              <div class="input-group">
-                <input type="text" id="profPhone" required />
-                <label>Mobile Number</label>
-              </div>
-              <button type="submit" class="btn submit-btn">Save Changes</button>
-            </form>
+
+            <!-- RIGHT: ADVANCED PROFILE FORM -->
+            <div class="profile-card-box">
+              <h3><i class="fa-solid fa-id-card"></i> Personal &amp; Address Details</h3>
+              <form id="profileUpdateForm" class="modern-form-grid">
+                <div class="modern-field">
+                  <label for="profName">Full Name *</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="profName" placeholder="Enter full name" required />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profEmail">Email Address *</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="profEmail" placeholder="name@example.com" required />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profPhone">Primary Mobile *</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <input
+                      type="tel"
+                      id="profPhone"
+                      inputmode="numeric"
+                      maxlength="10"
+                      placeholder="10-digit mobile"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profAltPhone">Alternate Phone</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-phone"></i>
+                    <input
+                      type="tel"
+                      id="profAltPhone"
+                      inputmode="numeric"
+                      maxlength="10"
+                      placeholder="Optional backup number"
+                    />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profDob">Date of Birth</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <input type="date" id="profDob" />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profGender">Gender</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-venus-mars"></i>
+                    <select id="profGender">
+                      <option value="">Prefer not to say</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="modern-field full-span">
+                  <div class="label-with-action">
+                    <label for="profAddress">Saved Service Address</label>
+                    <button type="button" class="mini-gps-btn" id="profGpsBtn">
+                      <i class="fa-solid fa-location-crosshairs"></i> Auto-fill GPS
+                    </button>
+                  </div>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-house-chimney"></i>
+                    <input
+                      type="text"
+                      id="profAddress"
+                      placeholder="House/Flat No., Street, Landmark"
+                    />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profCity">City</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-city"></i>
+                    <input type="text" id="profCity" placeholder="e.g. Muzaffarpur" />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profPincode">Pincode</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-map-pin"></i>
+                    <input
+                      type="text"
+                      id="profPincode"
+                      inputmode="numeric"
+                      maxlength="6"
+                      placeholder="6-digit pincode"
+                    />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profTimeSlot">Preferred Service Slot</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-clock"></i>
+                    <select id="profTimeSlot">
+                      <option value="Flexible">Anytime / Flexible</option>
+                      <option value="Morning (8AM - 12PM)">Morning (8 AM - 12 PM)</option>
+                      <option value="Afternoon (12PM - 4PM)">Afternoon (12 PM - 4 PM)</option>
+                      <option value="Evening (4PM - 8PM)">Evening (4 PM - 8 PM)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profEmergency">Emergency Contact Name</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <input type="text" id="profEmergency" placeholder="Family or friend name" />
+                  </div>
+                </div>
+
+                <div class="modern-field full-span">
+                  <label for="profBio">Service Instructions / Notes for Providers</label>
+                  <div class="field-input-wrap textarea-wrap">
+                    <textarea
+                      id="profBio"
+                      rows="3"
+                      placeholder="e.g. Please call 10 mins before arrival, gate entry from East lane..."
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="full-span form-actions-end">
+                  <button type="submit" class="btn primary-glow-btn">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </section>
 
         <!-- SECTION 4: SUPPORT -->
         <section class="dash-section" id="section-support">
-          <h2>Customer Support & Complaints</h2>
-          <div class="support-box">
-            <p>Facing any issue with a service provider? Let us know:</p>
-            <form id="supportForm" style="margin-top:20px; display:flex; flex-direction:column; gap:18px;">
-              <div class="input-group">
-                <textarea id="supportDesc" rows="4" placeholder=" " required></textarea>
-                <label>Describe your issue...</label>
-              </div>
-              <button type="submit" class="btn submit-btn">Submit Ticket</button>
-            </form>
+          <div class="section-header-flex">
+            <div>
+              <h2>Customer Support &amp; Complaints</h2>
+              <p class="section-subtitle">Raise a ticket or track your recent support requests</p>
+            </div>
           </div>
-        </section>
 
-        <!-- SECTION 5: SETTINGS -->
-        <section class="dash-section" id="section-settings">
-          <h2>Account Settings</h2>
-          <div class="settings-box">
-            <div class="setting-option">
-              <div>
-                <h4>Push Notifications</h4>
-                <p>Receive live booking updates</p>
+          <div class="support-layout-grid">
+            <div class="support-box">
+              <h3><i class="fa-solid fa-life-ring"></i> Submit a New Ticket</h3>
+              <form id="supportForm" class="modern-form-grid" style="margin-top: 18px;">
+                <div class="modern-field">
+                  <label for="supportCategory">Issue Category</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-tag"></i>
+                    <select id="supportCategory">
+                      <option value="Service Quality">Service Quality Issue</option>
+                      <option value="Billing & Payment">Billing &amp; Payment</option>
+                      <option value="Provider Behavior">Provider Behavior</option>
+                      <option value="Late Arrival">Late Arrival / No-Show</option>
+                      <option value="App & Account">App / Account Issue</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="supportPriority">Priority</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-flag"></i>
+                    <select id="supportPriority">
+                      <option value="Normal">Normal</option>
+                      <option value="High">High (Urgent)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="modern-field full-span">
+                  <label for="supportDesc">Describe your issue *</label>
+                  <div class="field-input-wrap textarea-wrap">
+                    <textarea
+                      id="supportDesc"
+                      rows="5"
+                      placeholder="Explain what happened so our team can resolve it quickly..."
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="full-span">
+                  <button type="submit" class="btn primary-glow-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Ticket
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="support-box">
+              <h3><i class="fa-solid fa-ticket"></i> Recent Tickets</h3>
+              <div id="supportTicketsList" class="tickets-list">
+                <p class="muted-text">No support tickets raised yet.</p>
               </div>
-              <input type="checkbox" checked style="width:20px; height:20px; cursor:pointer;" />
             </div>
           </div>
         </section>
 
+        <!-- SECTION 5: COMPREHENSIVE SETTINGS -->
+        <section class="dash-section" id="section-settings">
+          <div class="section-header-flex">
+            <div>
+              <h2>Account &amp; App Settings</h2>
+              <p class="section-subtitle">
+                Customize notifications, security, appearance, language, and privacy
+              </p>
+            </div>
+            <button type="button" class="btn outline-btn" id="resetSettingsBtn">
+              <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+            </button>
+          </div>
+
+          <div class="settings-layout">
+            <!-- Settings Category Navigation -->
+            <div class="settings-nav-pills" id="settingsTabs">
+              <button class="settings-tab active" data-stab="stab-notifications">
+                <i class="fa-solid fa-bell"></i> Notifications
+              </button>
+              <button class="settings-tab" data-stab="stab-security">
+                <i class="fa-solid fa-shield-halved"></i> Privacy &amp; Security
+              </button>
+              <button class="settings-tab" data-stab="stab-preferences">
+                <i class="fa-solid fa-palette"></i> Preferences &amp; Theme
+              </button>
+              <button class="settings-tab" data-stab="stab-payments">
+                <i class="fa-solid fa-wallet"></i> Payments &amp; Location
+              </button>
+              <button class="settings-tab" data-stab="stab-account">
+                <i class="fa-solid fa-database"></i> Data &amp; Account
+              </button>
+            </div>
+
+            <!-- TAB 1: NOTIFICATIONS -->
+            <div class="settings-panel active" id="stab-notifications">
+              <div class="settings-box">
+                <h3><i class="fa-solid fa-bell"></i> Notification Preferences</h3>
+                <div class="settings-list">
+                  <div class="setting-option">
+                    <div>
+                      <h4>Push Notifications</h4>
+                      <p>Receive real-time booking confirmation and arrival alerts</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="pushNotifications" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>SMS &amp; WhatsApp Updates</h4>
+                      <p>Get OTPs, provider phone numbers, and status updates on WhatsApp</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="smsAlerts" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Email Invoices &amp; Receipts</h4>
+                      <p>Automatically send GST receipts and booking summaries to email</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="emailReceipts" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Promotional Offers &amp; Cashback</h4>
+                      <p>Notify me about seasonal discounts and coupon codes</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="promoOffers" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Chat Message Sound</h4>
+                      <p>Play a subtle sound when a service provider sends a message</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="chatSound" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: PRIVACY & SECURITY -->
+            <div class="settings-panel" id="stab-security">
+              <div class="settings-box">
+                <h3><i class="fa-solid fa-lock"></i> Privacy &amp; Account Security</h3>
+                <div class="settings-list">
+                  <div class="setting-option">
+                    <div>
+                      <h4>Two-Factor Authentication (2FA)</h4>
+                      <p>Require an extra OTP verification when logging in from new devices</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="twoFactorAuth" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Show Profile Photo to Providers</h4>
+                      <p>Allow assigned professionals to see your circular profile photo</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="showPhotoToProviders" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Mask Phone Number in Calls</h4>
+                      <p>Use ServSite virtual relay number to hide your personal mobile</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="maskPhone" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="settings-divider"></div>
+
+                <h4>Change Account Password</h4>
+                <form id="changePasswordForm" class="modern-form-grid" style="margin-top: 14px;">
+                  <div class="modern-field">
+                    <label for="currPass">Current Password</label>
+                    <div class="field-input-wrap">
+                      <i class="fa-solid fa-key"></i>
+                      <input type="password" id="currPass" placeholder="Current password" required />
+                    </div>
+                  </div>
+                  <div class="modern-field">
+                    <label for="newPass">New Password</label>
+                    <div class="field-input-wrap">
+                      <i class="fa-solid fa-lock"></i>
+                      <input
+                        type="password"
+                        id="newPass"
+                        minlength="6"
+                        placeholder="Min 6 characters"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="modern-field">
+                    <label for="confirmPass">Confirm New Password</label>
+                    <div class="field-input-wrap">
+                      <i class="fa-solid fa-check-double"></i>
+                      <input type="password" id="confirmPass" placeholder="Re-enter password" required />
+                    </div>
+                  </div>
+                  <div class="modern-field align-end">
+                    <button type="submit" class="btn primary-glow-btn">Update Password</button>
+                  </div>
+                </form>
+
+                <div class="settings-divider"></div>
+                <div class="session-info-row">
+                  <div>
+                    <h4>Current Active Session</h4>
+                    <p id="sessionMetaText">Browser Session • Active Now</p>
+                  </div>
+                  <button type="button" class="btn outline-btn" id="signOutAllBtn">
+                    Sign Out Other Devices
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: PREFERENCES & THEME -->
+            <div class="settings-panel" id="stab-preferences">
+              <div class="settings-box">
+                <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Appearance &amp; Language</h3>
+                <div class="settings-list">
+                  <div class="setting-option">
+                    <div>
+                      <h4>Dashboard Language</h4>
+                      <p>Choose your preferred display language</p>
+                    </div>
+                    <select id="settingLanguage" class="setting-select">
+                      <option value="en">English (Default)</option>
+                      <option value="hi-en">Hinglish</option>
+                      <option value="hi">हिन्दी (Hindi)</option>
+                    </select>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Accent Theme Color</h4>
+                      <p>Personalize your dashboard highlights and buttons</p>
+                    </div>
+                    <div class="accent-swatches" id="accentSwatches">
+                      <button
+                        type="button"
+                        class="swatch active"
+                        data-theme="ocean"
+                        style="background: linear-gradient(135deg, #49d6ff, #67f7d4);"
+                        title="Ocean Mint"
+                      ></button>
+                      <button
+                        type="button"
+                        class="swatch"
+                        data-theme="indigo"
+                        style="background: linear-gradient(135deg, #6366f1, #a855f7);"
+                        title="Royal Indigo"
+                      ></button>
+                      <button
+                        type="button"
+                        class="swatch"
+                        data-theme="emerald"
+                        style="background: linear-gradient(135deg, #10b981, #34d399);"
+                        title="Emerald Pro"
+                      ></button>
+                      <button
+                        type="button"
+                        class="swatch"
+                        data-theme="amber"
+                        style="background: linear-gradient(135deg, #f59e0b, #fbbf24);"
+                        title="Amber Gold"
+                      ></button>
+                    </div>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Compact Sidebar</h4>
+                      <p>Use slimmer navigation padding on desktop screens</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="compactSidebar" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Reduce Animations</h4>
+                      <p>Minimize motion effects for faster, distraction-free browsing</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="reduceMotion" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: PAYMENTS & LOCATION -->
+            <div class="settings-panel" id="stab-payments">
+              <div class="settings-box">
+                <h3><i class="fa-solid fa-credit-card"></i> Payment &amp; Location Settings</h3>
+                <div class="settings-list">
+                  <div class="setting-option">
+                    <div>
+                      <h4>Default Payment Method</h4>
+                      <p>Pre-select your preferred payment mode during checkout</p>
+                    </div>
+                    <select id="settingPaymentMethod" class="setting-select">
+                      <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+                      <option value="Cash">Cash After Service</option>
+                      <option value="Card">Debit / Credit Card</option>
+                      <option value="Wallet">ServSite Wallet</option>
+                    </select>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Auto-Detect GPS on Startup</h4>
+                      <p>Automatically refresh your service area when dashboard loads</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="autoGps" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Precise Location Sharing</h4>
+                      <p>Share exact pin location with provider once booking is confirmed</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" class="setting-toggle" data-key="preciseLocation" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 5: DATA & ACCOUNT -->
+            <div class="settings-panel" id="stab-account">
+              <div class="settings-box">
+                <h3><i class="fa-solid fa-database"></i> Data Export &amp; Danger Zone</h3>
+                <div class="settings-list">
+                  <div class="setting-option">
+                    <div>
+                      <h4>Export Personal Data (JSON)</h4>
+                      <p>Download a copy of your profile, bookings, and preferences</p>
+                    </div>
+                    <button type="button" class="btn outline-btn" id="exportDataBtn">
+                      <i class="fa-solid fa-download"></i> Download JSON
+                    </button>
+                  </div>
+
+                  <div class="setting-option">
+                    <div>
+                      <h4>Clear Search &amp; Cache</h4>
+                      <p>Clear temporary local search history without logging out</p>
+                    </div>
+                    <button type="button" class="btn outline-btn" id="clearCacheBtn">
+                      <i class="fa-solid fa-broom"></i> Clear Cache
+                    </button>
+                  </div>
+
+                  <div class="setting-option danger-zone-row">
+                    <div>
+                      <h4>Delete Customer Account</h4>
+                      <p>Permanently remove your local account data and bookings</p>
+                    </div>
+                    <button type="button" class="btn danger-outline-btn" id="deleteAccountBtn">
+                      <i class="fa-solid fa-triangle-exclamation"></i> Delete Account
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
     <!-- BOOKING MODAL -->
     <div class="booking-modal" id="customerBookingModal">
       <div class="booking-box">
-        <span class="close-modal" id="closeCustModal"><i class="fa-solid fa-xmark"></i></span>
+        <button class="close-modal" id="closeCustModal" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
         <h2 id="modalServiceTitle">Book Service</h2>
         <p id="modalServicePrice" class="modal-price-hint"></p>
-        <form id="customerBookingForm">
-          <div class="input-group">
-            <input type="text" id="custBookName" placeholder=" " required />
-            <label>Your Name</label>
+
+        <form id="customerBookingForm" class="modern-form-grid">
+          <div class="modern-field">
+            <label for="custBookName">Your Name *</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="custBookName" placeholder="Full Name" required />
+            </div>
           </div>
-          <div class="input-group">
-            <input type="tel" id="custBookPhone" inputmode="numeric" maxlength="10" placeholder=" " required />
-            <label>Mobile Number</label>
+
+          <div class="modern-field">
+            <label for="custBookPhone">Mobile Number *</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input
+                type="tel"
+                id="custBookPhone"
+                inputmode="numeric"
+                maxlength="10"
+                placeholder="10-digit number"
+                required
+              />
+            </div>
           </div>
-          <div class="input-group">
-            <textarea id="custProblemDesc" rows="3" placeholder=" " required></textarea>
-            <label>Describe your problem (e.g. Fan start nahi ho raha)...</label>
+
+          <div class="modern-field full-span">
+            <div class="label-with-action">
+              <label for="custBookLocation">Service Address *</label>
+              <button type="button" class="mini-gps-btn" id="custGpsBtn">
+                <i class="fa-solid fa-location-crosshairs"></i> Use GPS
+              </button>
+            </div>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-location-dot"></i>
+              <input
+                type="text"
+                id="custBookLocation"
+                placeholder="House no, street, landmark..."
+                required
+              />
+            </div>
           </div>
-          <button type="submit" class="btn submit-btn" style="width:100%; margin-top:10px;">Confirm & Book</button>
+
+          <div class="modern-field">
+            <label for="custBookDate">Preferred Date</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-calendar-day"></i>
+              <input type="date" id="custBookDate" />
+            </div>
+          </div>
+
+          <div class="modern-field">
+            <label for="custBookSlot">Time Slot</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-clock"></i>
+              <select id="custBookSlot">
+                <option value="ASAP (Within 60 mins)">ASAP (Within 60 mins)</option>
+                <option value="Morning (9AM - 12PM)">Morning (9 AM - 12 PM)</option>
+                <option value="Afternoon (12PM - 4PM)">Afternoon (12 PM - 4 PM)</option>
+                <option value="Evening (4PM - 8PM)">Evening (4 PM - 8 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modern-field full-span">
+            <label for="custProblemDesc">Describe your problem *</label>
+            <div class="field-input-wrap textarea-wrap">
+              <textarea
+                id="custProblemDesc"
+                rows="3"
+                placeholder="e.g. Ceiling fan start nahi ho raha..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="full-span">
+            <button type="submit" class="btn primary-glow-btn full-width">
+              <i class="fa-solid fa-check-circle"></i> Confirm &amp; Broadcast Booking
+            </button>
+          </div>
         </form>
       </div>
     </div>
 
-    <script src="customer.js"></script>
+    <!-- LIVE CHAT MODAL -->
+    <div class="booking-modal" id="chatModal">
+      <div class="booking-box chat-modal-box">
+        <button class="close-modal" id="closeChatModal" aria-label="Close chat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="chat-header-bar">
+          <div class="avatar-circle avatar-sm">
+            <div class="avatar-fallback">AS</div>
+          </div>
+          <div>
+            <h3 id="chatProviderName">Amit Sharma</h3>
+            <span class="chat-online-status"><i class="fa-solid fa-circle"></i> Online • Verified Pro</span>
+          </div>
+        </div>
+
+        <div class="chat-messages-box" id="chatMessages">
+          <div class="chat-msg provider">Namaste! Main 15 minute me aapke location par pahunch raha hoon.</div>
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" id="chatInputMsg" placeholder="Type your message..." />
+          <button type="button" class="btn primary-glow-btn" id="sendChatBtn">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODERN PHOTO CROP / ADJUST MODAL -->
+    <div class="booking-modal" id="photoCropModal">
+      <div class="booking-box crop-modal-box">
+        <button class="close-modal" id="closeCropModal" aria-label="Close photo editor">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2><i class="fa-solid fa-circle-user"></i> Adjust Profile Photo</h2>
+        <p class="muted-text">Any image resolution is automatically fitted into a clean circle.</p>
+
+        <div class="crop-preview-stage">
+          <canvas id="cropCanvas" width="320" height="320"></canvas>
+          <div class="crop-circle-guide"></div>
+        </div>
+
+        <div class="crop-controls">
+          <div class="zoom-control-row">
+            <i class="fa-solid fa-magnifying-glass-minus"></i>
+            <input type="range" id="cropZoomSlider" min="1" max="2.5" step="0.05" value="1" />
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+          </div>
+          <p class="crop-hint"><i class="fa-solid fa-hand"></i> Drag image to reposition</p>
+        </div>
+
+        <div class="crop-modal-actions">
+          <button type="button" class="btn outline-btn" id="resetCropBtn">Reset</button>
+          <button type="button" class="btn primary-glow-btn" id="saveCroppedPhotoBtn">
+            <i class="fa-solid fa-check"></i> Save Circular Photo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../JavaScript/customer.js"></script>
   </body>
 </html>

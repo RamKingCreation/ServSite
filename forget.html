@@ -1,48 +1,271 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forgot Password</title>
-    <link rel="stylesheet" href="forget.css">
-    <link rel="shortcut icon" href="TransparentLogo.png" type="image/x-icon">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Recovery | ServSite</title>
+    <!-- RemixIcon / Boxicons alternative via clean inline SVGs so it works offline & fast -->
+    <link rel="stylesheet" href="../CSS/forget.css" />
+    <!-- <link rel="stylesheet" href="../CSS/style.css"> -->
+  </head>
 
-    <div class="container">
-        <div class="form-box">
-            <div class="icon">🔒</div>
+  <body>
+    <!-- ServSite Navbar -->
+    <header class="navbar">
+      <a href="../HTML/index.html" class="brand">
+        <div class="brand-badge">S</div>
+        <span class="brand-text">ServSite</span>
+      </a>
 
-            <h2>Forgot Password?</h2>
+      <nav class="nav-menu">
+        <a href="../HTML/index.html">Home</a>
+        <a href="../HTML/index.html">Services</a>
+        <a href="../HTML/about.html">About</a>
+        <a href="../HTML/Contact.html">Contact Us</a>
+      </nav>
 
-            <p>
-                Don't worry! Enter your registered email address
-                and we'll help you reset your password.
-            </p>
+      <a href="../HTML/login.html" class="btn-nav-login">Login</a>
+    </header>
 
-            <form id="forgotForm">
-                <div class="input-group">
-                    <label for="email">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Enter your email"
-                        required
-                    >
-                </div>
-
-                <button type="submit">Send Reset Link</button>
-
-                <p id="message"></p>
-            </form>
-
-            <a href="login.html" class="back-link">
-                ←Back to Login
-            </a>
+    <!-- Main Centered Glass/Modern Recovery Card -->
+    <main class="page-container">
+      <div class="recovery-card">
+        <!-- Modern Multi-Step Progress Stepper -->
+        <div class="stepper" aria-label="Recovery Progress">
+          <div class="step active" id="step-indicator-1">
+            <span class="step-circle">1</span>
+            <span class="step-label">Identify</span>
+          </div>
+          <div class="step-line" id="line-1"></div>
+          <div class="step" id="step-indicator-2">
+            <span class="step-circle">2</span>
+            <span class="step-label">Verify OTP</span>
+          </div>
+          <div class="step-line" id="line-2"></div>
+          <div class="step" id="step-indicator-3">
+            <span class="step-circle">3</span>
+            <span class="step-label">Reset</span>
+          </div>
         </div>
-    </div>
 
-    <script src="forget.js"></script>
-</body>
+        <!-- ==============================================================
+             STEP 1: CHANNEL SELECTION & ACCOUNT INPUT
+             ============================================================== -->
+        <section class="step-panel active" id="panel-step-1">
+          <div class="panel-header">
+            <div class="icon-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h1>Reset Your Password</h1>
+            <p>Select a verification channel to receive your security code.</p>
+          </div>
+
+          <!-- Modern Segmented Channel Switcher -->
+          <div class="channel-tabs" role="tablist">
+            <button
+              type="button"
+              class="channel-tab active"
+              id="tab-mobile"
+              onclick="switchChannel('mobile')"
+            >
+              <span class="tab-title">📱 Mobile SMS</span>
+              <span class="tab-badge">4-Digit OTP</span>
+            </button>
+
+            <button
+              type="button"
+              class="channel-tab"
+              id="tab-email"
+              onclick="switchChannel('email')"
+            >
+              <span class="tab-title">📧 Gmail / Email</span>
+              <span class="tab-badge">6-Digit OTP</span>
+            </button>
+          </div>
+
+          <form id="identifyForm" novalidate>
+            <div class="form-group">
+              <label for="contactInput" id="contactLabel">Registered Mobile Number</label>
+              <div class="input-wrapper" id="contactInputWrapper">
+                <span class="input-prefix" id="countryPrefix">+91</span>
+                <input
+                  type="tel"
+                  id="contactInput"
+                  placeholder="Enter 10-digit mobile number"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+              <small class="field-hint" id="contactHint">
+                We will send a 4-digit instant SMS verification code.
+              </small>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btnSendOtp">
+              <span>Send Verification Code</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </section>
+
+        <!-- ==============================================================
+             STEP 2: MODERN OTP VERIFICATION (4 OR 6 DIGITS)
+             ============================================================== -->
+        <section class="step-panel" id="panel-step-2">
+          <div class="panel-header">
+            <div class="icon-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h1>Verify Security Code</h1>
+            <p>
+              Code sent to <strong id="maskedContactDisplay"></strong>
+              <button type="button" class="edit-contact-btn" onclick="goToStep(1)">Change</button>
+            </p>
+          </div>
+
+          <!-- Dynamic OTP Grid (4 boxes for Mobile, 6 boxes for Gmail) -->
+          <div class="otp-grid" id="otpGrid"></div>
+
+          <div class="otp-meta">
+            <span class="timer-pill" id="timerWrapper">
+              Resend code in <strong id="countdownTimer">30s</strong>
+            </span>
+            <button
+              type="button"
+              class="btn-resend"
+              id="btnResendOtp"
+              onclick="resendVerificationCode()"
+              disabled
+            >
+              Resend OTP
+            </button>
+          </div>
+
+          <button type="button" class="btn-primary" id="btnVerifyOtp" onclick="handleVerifyOtp()">
+            Verify &amp; Continue
+          </button>
+        </section>
+
+        <!-- ==============================================================
+             STEP 3: NEW PASSWORD CREATION WITH LIVE STRENGTH METER
+             ============================================================== -->
+        <section class="step-panel" id="panel-step-3">
+          <div class="panel-header">
+            <div class="icon-ring success-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+              </svg>
+            </div>
+            <h1>Create New Password</h1>
+            <p>Set a strong password to protect your ServSite account.</p>
+          </div>
+
+          <form id="newPasswordForm" novalidate>
+            <!-- New Password -->
+            <div class="form-group">
+              <label for="newPassword">New Password</label>
+              <div class="input-wrapper">
+                <input
+                  type="password"
+                  id="newPassword"
+                  placeholder="Enter strong password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-eye"
+                  onclick="togglePasswordVisibility('newPassword', this)"
+                  aria-label="Show or hide password"
+                >
+                  👁️
+                </button>
+              </div>
+
+              <!-- Live Strength Meter Bar -->
+              <div class="strength-container">
+                <div class="strength-bars">
+                  <span class="bar" id="bar-1"></span>
+                  <span class="bar" id="bar-2"></span>
+                  <span class="bar" id="bar-3"></span>
+                  <span class="bar" id="bar-4"></span>
+                </div>
+                <span class="strength-label" id="strengthLabel">Password strength</span>
+              </div>
+
+              <!-- Live Checklist -->
+              <ul class="password-rules" id="passwordRules">
+                <li id="rule-length">At least 8 characters</li>
+                <li id="rule-upper">One uppercase letter (A-Z)</li>
+                <li id="rule-number">One number (0-9)</li>
+                <li id="rule-special">One special symbol (@, #, $, etc.)</li>
+              </ul>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <div class="input-wrapper">
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  placeholder="Re-enter your new password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-eye"
+                  onclick="togglePasswordVisibility('confirmPassword', this)"
+                  aria-label="Show or hide confirm password"
+                >
+                  👁️
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btnResetPassword">
+              Update Password
+            </button>
+          </form>
+        </section>
+
+        <!-- ==============================================================
+             STEP 4: SUCCESS CONFIRMATION SCREEN
+             ============================================================== -->
+        <section class="step-panel" id="panel-success">
+          <div class="success-view">
+            <div class="checkmark-circle">✓</div>
+            <h2>Password Updated!</h2>
+            <p>
+              Your ServSite account password has been reset securely. You can now sign in with your new credentials.
+            </p>
+            <a href="../HTML/login.html" class="btn-primary">Back to Login</a>
+          </div>
+        </section>
+
+        <!-- Global Alert Banner for Feedback / Demo Info -->
+        <div id="alertBanner" class="alert-banner" role="alert" style="display: none"></div>
+
+        <div class="card-footer" id="cardFooter">
+          <a href="../HTML/login.html" class="back-login-link">← Return to Sign In</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- ServSite Footer -->
+    <footer class="footer">
+      <p>©2026 ServSite. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../JavaScript/forget.js"></script>
+  </body>
 </html>

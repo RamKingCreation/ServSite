@@ -1,348 +1,534 @@
-/* =========================
-MEMBER PAGE
-========================= */
-.member-hero{
-    padding:170px 8% 100px;
-}
-
-.member-container{
-    max-width:1200px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:60px;
-    align-items:center;
-}
-
-/* ===== IMAGE ===== */
-.member-image{
-    display:flex;
-    justify-content:center;
-}
-
-.member-image img{
-    width:100%;
-    max-width:380px;
-    border-radius:35px;
-    object-fit:cover;
-    box-shadow:0 20px 60px rgba(0,0,0,0.3);
-}
-
-/* ===== CONTENT ===== */
-.member-content h1{
-    color:white;
-    font-size:58px;
-    margin-bottom:18px;
-}
-
-.member-content h3{
-    color:#67f7d4;
-    margin-bottom:22px;
-    font-size:26px;
-}
-
-.member-content p{
-    color:#d6e4f0;
-    line-height:2;
-    font-size:17px;
-}
-
-/* ===== ABOUT ===== */
-.member-about{
-    padding:0 8% 100px;
-}
-
-.member-box{
-    max-width:1100px;
-    margin:auto;
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.08);
-    backdrop-filter:blur(15px);
-    padding:50px;
-    border-radius:35px;
-}
-
-.member-box h2{
-    color:white;
-    margin-bottom:25px;
-    font-size:40px;
-}
-
-.member-box p{
-    color:#d6e4f0;
-    line-height:2;
-    margin-bottom:20px;
-}
-
-/* ===== SKILLS ===== */
-.skills{
-    padding:0 8% 100px;
-    text-align:center;
-}
-
-.skills h2{
-    color:white;
-    font-size:42px;
-    margin-bottom:40px;
-}
-
-.skill-list{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:18px;
-}
-
-.skill-list span{
-    padding:14px 24px;
-    border-radius:40px;
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.08);
-    color:white;
-    transition:0.3s ease;
-}
-
-.skill-list span:hover{
-    transform:translateY(-5px);
-    background:rgba(73,214,255,0.18);
-}
-
-.member-list{
-    margin-top:20px;
-    padding-left:20px;
-}
-
-.member-list li{
-    margin:12px 0;
-    color:#d6e4f0;
-    line-height:1.7;
-}
-
-.social-box{
-    text-align:center;
-}
-
-.social-links{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    margin-top:25px;
-}
-
-.social-links a{
-    width:60px;
-    height:60px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:50%;
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.08);
-    color:#67f7d4;
-    font-size:24px;
-    transition:0.3s ease;
-}
-
-.social-links a:hover{
-    transform:translateY(-5px);
-    box-shadow:0 10px 25px rgba(73,214,255,0.25);
-}
-
 /* =========================================
-   COMMON SECTION STYLING
+   MEMBER / ABOUT PROFILE PAGE (MODERN UI)
 ========================================= */
-.member-about,
-.education,
-.role-section,
-.achievements,
-.future-goals{
-    padding: 60px 5%;
+
+:root {
+  --accent-mint: #67f7d4;
+  --accent-cyan: #49d6ff;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-muted: #cbd9e6;
 }
-.education strong{
-    font-size: 25px;
+
+/* ===== HERO SECTION ===== */
+.member-hero {
+  padding: 160px 8% 80px;
+  position: relative;
 }
+
+.member-container {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Profile Image & Glow */
+.member-image-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.image-glow-ring {
+  padding: 6px;
+  border-radius: 38px;
+  background: linear-gradient(135deg, var(--accent-mint), var(--accent-cyan), rgba(255, 255, 255, 0.1));
+  box-shadow: 0 20px 50px rgba(73, 214, 255, 0.2);
+  transition: transform 0.4s ease;
+}
+
+.image-glow-ring:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.image-glow-ring img {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1.08;
+  border-radius: 32px;
+  object-fit: cover;
+  display: block;
+}
+
+.status-pill {
+  margin-top: -18px;
+  background: #0d1f2d;
+  border: 1px solid rgba(103, 247, 212, 0.4);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--accent-mint);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-mint);
+  animation: pulseAnim 1.8s infinite;
+}
+
+@keyframes pulseAnim {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* Hero Text */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: rgba(103, 247, 212, 0.12);
+  border: 1px solid rgba(103, 247, 212, 0.3);
+  color: var(--accent-mint);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.member-content h1 {
+  color: #ffffff;
+  font-size: 56px;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  letter-spacing: -0.5px;
+}
+
+.hero-bio {
+  color: var(--text-muted);
+  line-height: 1.85;
+  font-size: 17px;
+  max-width: 620px;
+  margin-bottom: 28px;
+}
+
+.hero-bio strong {
+  color: var(--accent-cyan);
+}
+
+/* Social Links */
+.social-links {
+  display: flex;
+  gap: 15px;
+}
+
+.social-links a {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--accent-mint);
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-5px);
+  background: linear-gradient(135deg, rgba(103, 247, 212, 0.2), rgba(73, 214, 255, 0.2));
+  border-color: var(--accent-mint);
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(73, 214, 255, 0.25);
+}
+
+/* ===== COMMON GLASS BOX ===== */
+.member-box {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  border-radius: 26px;
+  padding: 36px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.member-box:hover {
+  transform: translateY(-5px);
+  border-color: rgba(73, 214, 255, 0.35);
+  box-shadow: 0 20px 45px rgba(73, 214, 255, 0.14);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.card-header i {
+  font-size: 22px;
+  color: var(--accent-mint);
+  background: rgba(103, 247, 212, 0.12);
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.card-header h2 {
+  font-size: 26px;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* ===== BENTO OVERVIEW (ABOUT & GOALS) ===== */
+.bento-overview {
+  padding: 30px 8% 60px;
+}
+
+.bento-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+}
+
+.bento-card p {
+  color: var(--text-muted);
+  line-height: 1.85;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.bento-card p:last-child {
+  margin-bottom: 0;
+}
+
+.highlight-card {
+  background: linear-gradient(145deg, rgba(103, 247, 212, 0.08), rgba(73, 214, 255, 0.05));
+  border-color: rgba(103, 247, 212, 0.22);
+}
+
+.goal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.goal-tags span {
+  font-size: 13px;
+  color: var(--accent-mint);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(103, 247, 212, 0.25);
+}
+
+/* ===== ADVANCED EDUCATION TIMELINE ===== */
 .education {
+  padding: 60px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title span {
+  color: var(--accent-mint);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.section-title h2 {
+  color: #ffffff;
+  font-size: 38px;
+  margin-top: 6px;
+}
+
+.timeline-container {
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+  padding-left: 38px;
+}
+
+.timeline-container::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-mint), var(--accent-cyan), rgba(255, 255, 255, 0.1));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -34px;
+  top: 28px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0d1f2d;
+  border: 3px solid var(--accent-cyan);
+  box-shadow: 0 0 12px var(--accent-cyan);
+}
+
+.active-edu .timeline-dot {
+  background: var(--accent-mint);
+  border-color: #ffffff;
+  box-shadow: 0 0 18px var(--accent-mint);
+}
+
+.edu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.edu-year {
+  color: var(--accent-cyan);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.edu-badge {
+  background: rgba(103, 247, 212, 0.15);
+  color: var(--accent-mint);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.edu-badge.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+.timeline-content h3 {
+  color: #ffffff;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.edu-institute {
+  color: #e2eef8;
+  font-size: 15px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.edu-institute i {
+  color: var(--accent-mint);
+  margin-right: 6px;
+}
+
+.edu-desc {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* ===== SKILLS & LEARNING ===== */
+.skills-wrapper {
+  padding: 40px 8%;
+}
+
+.skills-container {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.skill-chip i {
+  color: var(--accent-mint);
+  font-size: 16px;
+}
+
+.skill-chip:hover {
+  transform: translateY(-4px);
+  background: rgba(73, 214, 255, 0.16);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 8px 20px rgba(73, 214, 255, 0.18);
+}
+
+.learning-list .skill-chip i {
+  color: var(--accent-cyan);
+}
+
+/* ===== MODERN LISTINGS (ROLE & ACHIEVEMENTS) ===== */
+.listings-section {
+  padding: 40px 8% 90px;
+}
+
+.listings-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 28px;
+}
+
+.modern-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modern-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease;
+}
+
+.modern-list li:hover {
+  background: rgba(73, 214, 255, 0.1);
+  border-color: rgba(103, 247, 212, 0.3);
+  transform: translateX(6px);
+}
+
+.list-icon {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(103, 247, 212, 0.12);
+  color: var(--accent-mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.achievement-list .list-icon {
+  background: rgba(73, 214, 255, 0.14);
+  color: var(--accent-cyan);
+}
+
+.list-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.list-text strong {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.list-text span {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ===== SCROLL REVEAL ANIMATION ===== */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 950px) {
+  .member-container {
+    grid-template-columns: 1fr;
     text-align: center;
-}
-.role-section,
-.achievements{
-    text-decoration: none;
-}
-.education h2,
-.role-section h2,
-.achievements h2,
-.future-goals h2,
-.learning h2 {
-    text-align: center;
-    font-size: 35px;
-    font-weight: 700;
-    margin-bottom: 35px;
-    color: #ffffff;
-}
+    gap: 35px;
+  }
 
-.member-box{
-    max-width: 1000px;
-    margin: auto;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    backdrop-filter: blur(15px);
-    border-radius: 25px;
-    padding: 40px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-    transition: 0.35s ease;
-}
+  .hero-bio {
+    margin: 0 auto 25px;
+  }
 
-.member-box:hover{
-    transform: translateY(-5px);
-    box-shadow: 0 20px 50px rgba(73,214,255,0.15);
-}
-
-.member-box h2{
-    font-size: 32px;
-    margin-bottom: 20px;
-    color: #67f7d4;
-}
-
-.member-box p{
-    color: #d6e4f0;
-    line-height: 1.9;
-    font-size: 17px;
-}
-
-/* =========================================
-   ROLE & ACHIEVEMENTS LIST
-========================================= */
-.member-list{
-    list-style: none;
-    padding: 0;
-    margin-top: 20px;
-}
-
-.member-list li{
-    position: relative;
-    padding: 14px 18px 14px 50px;
-    margin-bottom: 15px;
-    border-radius: 15px;
-    background: rgba(255,255,255,0.05);
-    color: #d6e4f0;
-    transition: 0.3s ease;
-}
-
-.member-list li:hover{
-    background: rgba(73,214,255,0.12);
-    transform: translateX(8px);
-}
-
-.member-list li::before{
-    content: "✓";
-    position: absolute;
-    left: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #67f7d4;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-/* =========================================
-   SKILLS SECTION
-========================================= */
-.skills{
-    padding: 70px 5%;
-    text-align: center;
-}
-
-.skills h2{
-    font-size: 36px;
-    margin-bottom: 35px;
-}
-
-.skill-list{
-    display: flex;
+  .social-links {
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.skill-list span{
-    padding: 12px 22px;
-    border-radius: 40px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.08);
-    backdrop-filter: blur(10px);
-    color: white;
-    transition: 0.3s ease;
-}
+@media (max-width: 600px) {
+  .member-hero {
+    padding: 130px 5% 60px;
+  }
 
-.skill-list span:hover{
-    transform: translateY(-4px);
-    background: rgba(73,214,255,0.15);
-    border-color: rgba(73,214,255,0.4);
-}
+  .member-content h1 {
+    font-size: 38px;
+  }
 
-/* =========================================
-   SOCIAL LINKS
-========================================= */
-.social-box{
-    text-align: center;
-}
+  .member-box {
+    padding: 25px 20px;
+  }
 
-.social-links{
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-top: 25px;
-}
+  .timeline-container {
+    padding-left: 26px;
+  }
 
-.social-links a{
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.08);
-    color: #67f7d4;
-    font-size: 24px;
-    transition: 0.35s ease;
-}
-
-.social-links a:hover{
-    transform: translateY(-6px) scale(1.08);
-    background: rgba(73,214,255,0.15);
-    box-shadow: 0 10px 25px rgba(73,214,255,0.25);
-}
-
-/* =========================================
-   SECTION ANIMATION
-========================================= */
-.member-box,
-.skill-list span,
-.social-links a{
-    transition: all 0.35s ease;
-}
-
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
-@media(max-width:895px){
-    .member-box{
-        padding: 30px 25px;
-    }
-    .member-box h2{
-        font-size: 26px;
-    }
-    .member-box p{
-        font-size: 15px;
-    }
-    .skills h2{
-        font-size: 28px;
-    }
-    .social-links a{
-        width: 55px;
-        height: 55px;
-        font-size: 20px;
-    }
+  .timeline-dot {
+    left: -22px;
+    width: 13px;
+    height: 13px;
+  }
 }

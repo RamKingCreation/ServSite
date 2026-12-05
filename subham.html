@@ -1,84 +1,387 @@
 <!doctype html>
-
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Subham Saurabh | ServSite</title>
-
+    <title>Subham Saurabh | Co-Founder - ServSite</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
     <link rel="stylesheet" href="style.css" />
-
     <link rel="stylesheet" href="member.css" />
+    <link rel="shortcut icon" href="TransparentLogo.png" type="image/x-icon" />
   </head>
 
   <body>
+    <!-- ================= NAVBAR ================= -->
     <header class="header">
       <nav class="navbar">
-        <a href="#" class="logo">
+        <a href="index.html" class="logo">
           <span class="logo-icon">S</span>
-
           <span>ServSite</span>
         </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="about.html" class="active-link">About</a></li>
+          <li><a href="Contact.html">Contact Us</a></li>
+
+          <li class="mobile-login">
+            <a href="login.html" class="btn">Login</a>
+          </li>
+        </ul>
+
+        <div class="search-container" id="searchContainer">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search skills or sections..."
+            />
+            <div class="search-results" id="searchResults"></div>
+          </div>
+          <div class="mobile-search" id="mobileSearch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+        </div>
+
+        <a href="login.html" class="btn desktop-btn">Login</a>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </nav>
     </header>
 
-    <section class="member-hero">
+    <!-- ================= MEMBER HERO ================= -->
+    <section class="member-hero reveal-section">
       <div class="member-container">
-        <div class="member-image">
-          <img src="subham_img.jpg" alt="subham" />
+        <div class="member-image-wrapper">
+          <div class="image-glow-ring">
+            <img src="subham_img.jpg" alt="Subham Saurabh" />
+          </div>
+          <div class="status-pill">
+            <span class="pulse-dot"></span> Building ServSite
+          </div>
         </div>
 
         <div class="member-content">
+          <span class="role-badge"
+            ><i class="fa-solid fa-code"></i> Co-Founder & Developer</span
+          >
           <h1>Subham Saurabh</h1>
-
-          <h3>Co-Founder & Developer</h3>
-
-          <p>
-            Passionate full-stack developer focused on creating clean, scalable,
-            and user-friendly digital experiences for modern users.
+          <p class="hero-bio">
+            Passionate web developer and visionary founder of
+            <strong>ServSite</strong>, focused on building smart digital
+            solutions that solve real-life problems through clean code and
+            modern technology.
           </p>
+
+          <div class="hero-actions">
+            <div class="social-links">
+              <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" title="LinkedIn"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a
+                href="#"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="mailto:contact@servsite.in" title="Email"
+                ><i class="fa-solid fa-envelope"></i
+              ></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="member-about">
-      <div class="member-box">
-        <h2>About Me</h2>
+    <!-- ================= BENTO GRID: ABOUT & FUTURE GOALS ================= -->
+    <section class="bento-overview reveal-section">
+      <div class="bento-grid">
+        <div class="member-box bento-card">
+          <div class="card-header">
+            <i class="fa-solid fa-user-astronaut"></i>
+            <h2>About Me</h2>
+          </div>
+          <p>
+            I specialize in frontend development, responsive UI design, and
+            creating modern web experiences. My goal is to build platforms that
+            are not only visually attractive but also fast and useful for
+            real-world users.
+          </p>
+          <p>
+            ServSite started as a college project, and my vision is to transform
+            it into a trusted startup platform connecting people with verified
+            local professionals.
+          </p>
+        </div>
 
-        <p>
-          I'm Subham Saurabh a Passionate full stack developer working alongside the co-founder to build and lead this project. I love turning ideas into real world product and creating smooth modern experience for users.
-          along with development i am activily involved in improving features, solving problems, and helping shape the future direction of the problems. 
-          I work on frontend and backend development for ServSite while ensuring
-          performance, functionality, and smooth user experience.
-        </p>
-
-        <p>
-          My goal is to help transform ServSite into a reliable and smart
-          digital platform for local services.
-        </p>
+        <div class="member-box bento-card highlight-card">
+          <div class="card-header">
+            <i class="fa-solid fa-rocket"></i>
+            <h2>Future Goals</h2>
+          </div>
+          <p>
+            My goal is to become a skilled full-stack software developer and
+            tech entrepreneur. I aim to scale ServSite into a reliable service
+            ecosystem and continue building innovative digital products that
+            simplify everyday life.
+          </p>
+          <div class="goal-tags">
+            <span><i class="fa-solid fa-check"></i> Startup Scaling</span>
+            <span><i class="fa-solid fa-check"></i> Full-Stack Mastery</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="skills">
-      <h2>Skills</h2>
+    <!-- ================= ADVANCED EDUCATION TIMELINE ================= -->
+    <section class="education reveal-section">
+      <div class="section-title">
+        <span>Academic Journey</span>
+        <h2>Education</h2>
+      </div>
 
-      <div class="skill-list">
-        <span>Full Stack</span>
+      <div class="timeline-container">
+        <!-- Current Degree -->
+        <div class="timeline-item active-edu">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content member-box">
+            <div class="edu-top">
+              <span class="edu-year"
+                ><i class="fa-regular fa-calendar"></i> 2024 – Present</span
+              >
+              <span class="edu-badge">Pursuing</span>
+            </div>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p class="edu-institute">
+              <i class="fa-solid fa-building-columns"></i> MPS Science College,
+              Muzaffarpur (BRABU)
+            </p>
+            <p class="edu-desc">
+              Focusing on Data Structures, Web Technologies, Database Management
+              Systems, and Software Engineering.
+            </p>
+          </div>
+        </div>
 
-        <span>JavaScript</span>
-
-        <span>Frontend</span>
-
-        <span>Backend</span>
-
-        <span>Problem Solving</span>
+        <!-- Template for Adding More Education (e.g., 12th / Certifications) -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content member-box">
+            <div class="edu-top">
+              <span class="edu-year"
+                ><i class="fa-regular fa-calendar"></i> Completed</span
+              >
+              <span class="edu-badge secondary">Higher Secondary</span>
+            </div>
+            <h3>Intermediate (10+2) — Science (Maths)</h3>
+            <p class="edu-institute">
+              <i class="fa-solid fa-school"></i> MPS Science College,
+              Muzaffarpur (BSEB)
+            </p>
+            <p class="edu-desc">
+              Built a strong analytical and logical foundation in Mathematics
+              and Computer fundamentals.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- ================= SKILLS & CURRENTLY LEARNING ================= -->
+    <section class="skills-wrapper reveal-section">
+      <div class="skills-container">
+        <div class="skill-group member-box">
+          <div class="card-header">
+            <i class="fa-solid fa-layer-group"></i>
+            <h2>Core Skills</h2>
+          </div>
+          <div class="skill-list">
+            <span class="skill-chip"
+              ><i class="fa-brands fa-html5"></i> HTML5</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-css3-alt"></i> CSS3</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-js"></i> JavaScript</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-solid fa-mobile-screen"></i> Responsive Design</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-solid fa-pen-nib"></i> UI/UX Design</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-solid fa-lightbulb"></i> Problem Solving</span
+            >
+          </div>
+        </div>
+
+        <div class="skill-group member-box">
+          <div class="card-header">
+            <i class="fa-solid fa-bolt"></i>
+            <h2>Currently Learning</h2>
+          </div>
+          <div class="skill-list learning-list">
+            <span class="skill-chip"
+              ><i class="fa-brands fa-react"></i> React.js</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-node-js"></i> Node.js</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-solid fa-database"></i> MongoDB</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-java"></i> Java</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-git-alt"></i> Git & GitHub</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODERN LISTINGS: ROLE & ACHIEVEMENTS ================= -->
+    <section class="listings-section reveal-section">
+      <div class="listings-grid">
+        <!-- Role in ServSite -->
+        <div class="member-box">
+          <div class="card-header">
+            <i class="fa-solid fa-briefcase"></i>
+            <h2>My Role in ServSite</h2>
+          </div>
+          <ul class="modern-list">
+            <li>
+              <div class="list-icon">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <div class="list-text">
+                <strong>Frontend Architecture</strong>
+                <span
+                  >Building clean, fast, and interactive user interfaces.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <div class="list-text">
+                <strong>Website Design & UI/UX</strong>
+                <span
+                  >Crafting modern glassmorphic layouts and user flows.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon">
+                <i class="fa-solid fa-diagram-project"></i>
+              </div>
+              <div class="list-text">
+                <strong>Project Planning & Management</strong>
+                <span
+                  >Structuring features, timelines, and development
+                  sprints.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon"><i class="fa-solid fa-server"></i></div>
+              <div class="list-text">
+                <strong>Database Structure Planning</strong>
+                <span
+                  >Designing scalable schemas for users and service
+                  providers.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon">
+                <i class="fa-solid fa-chess-queen"></i>
+              </div>
+              <div class="list-text">
+                <strong>Startup Vision & Strategy</strong>
+                <span
+                  >Aligning local service needs with digital
+                  accessibility.</span
+                >
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Achievements -->
+        <div class="member-box">
+          <div class="card-header">
+            <i class="fa-solid fa-trophy"></i>
+            <h2>Achievements & Milestones</h2>
+          </div>
+          <ul class="modern-list achievement-list">
+            <li>
+              <div class="list-icon"><i class="fa-solid fa-star"></i></div>
+              <div class="list-text">
+                <strong>Founder of ServSite Project</strong>
+                <span
+                  >Conceptualized and built a multi-service local platform from
+                  scratch.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon">
+                <i class="fa-solid fa-window-maximize"></i>
+              </div>
+              <div class="list-text">
+                <strong>Multiple Responsive Web Projects</strong>
+                <span
+                  >Developed mobile-first websites with modern CSS and JS
+                  animations.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon">
+                <i class="fa-solid fa-code-branch"></i>
+              </div>
+              <div class="list-text">
+                <strong>Full-Stack Development Journey</strong>
+                <span
+                  >Actively transitioning from frontend engineering to MERN &
+                  Java stack.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+              <div class="list-text">
+                <strong>College Technical Initiatives</strong>
+                <span
+                  >Collaborated and led technical project showcases during
+                  BCA.</span
+                >
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
     <footer class="footer">
-      <p>© 2026 ServSite</p>
+      <p>© 2026 ServSite • Designed & Developed by Ram Kumar</p>
     </footer>
+
+    <script src="../JavaScript/script.js"></script>
   </body>
 </html>

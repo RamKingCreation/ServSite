@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Provider Dashboard | ServSite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../CSS/style.css" />
+    <link rel="stylesheet" href="../CSS/provider.css" />
+    <link rel="shortcut icon" href="../images/TransparentLogo.png" type="image/x-icon" />
+  </head>
+  <body>
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- PROVIDER LOGIN + ONE-TIME VERIFICATION OVERLAY -->
+    <div class="auth-overlay" id="authOverlay">
+      <div class="auth-card auth-card-wide">
+        <div class="auth-brand">
+          <span class="logo-icon">S</span>
+          <span>ServSite <small class="brand-role-tag">Provider</small></span>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="auth-stepper" id="authStepper">
+          <div class="auth-step active" data-step="1">1. Login</div>
+          <div class="auth-step" data-step="2">2. Verification</div>
+          <div class="auth-step" data-step="3">3. OTP</div>
+        </div>
+
+        <!-- STEP 1: BASIC LOGIN & PROFESSION -->
+        <form id="provStep1Form" class="auth-form">
+          <h2>Provider Sign In</h2>
+          <p>Sign in and select your profession to complete one-time verification.</p>
+
+          <div class="modern-form-grid">
+            <div class="modern-field">
+              <label for="provAuthName">Full Name *</label>
+              <div class="field-input-wrap">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="provAuthName" placeholder="e.g. Amit Sharma" required />
+              </div>
+            </div>
+
+            <div class="modern-field">
+              <label for="provAuthPhone">Mobile Number *</label>
+              <div class="field-input-wrap">
+                <i class="fa-solid fa-phone"></i>
+                <input
+                  type="tel"
+                  id="provAuthPhone"
+                  inputmode="numeric"
+                  maxlength="10"
+                  placeholder="10-digit mobile"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="modern-field">
+              <label for="provAuthEmail">Email Address *</label>
+              <div class="field-input-wrap">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="provAuthEmail" placeholder="amit@example.com" required />
+              </div>
+            </div>
+
+            <div class="modern-field">
+              <label for="provAuthProfession">Your Profession *</label>
+              <div class="field-input-wrap">
+                <i class="fa-solid fa-briefcase"></i>
+                <select id="provAuthProfession" required>
+                  <option value="">Select profession...</option>
+                  <optgroup label="Qualified / Degree Professions (Document Required)">
+                    <option value="Doctor" data-vtype="document">Doctor (MBBS / MD / BAMS)</option>
+                    <option value="Engineer" data-vtype="document">Engineer (B.Tech / Civil / IT)</option>
+                    <option value="Teacher" data-vtype="document">Teacher / Tutor (B.Ed / M.Sc)</option>
+                    <option value="CA / Legal" data-vtype="document">CA / Legal Advisor</option>
+                  </optgroup>
+                  <optgroup label="Local Skilled Services (Aadhaar + OTP)">
+                    <option value="Electrician" data-vtype="aadhaar">Electrician</option>
+                    <option value="Plumber" data-vtype="aadhaar">Plumber</option>
+                    <option value="Carpenter" data-vtype="aadhaar">Carpenter</option>
+                    <option value="AC Technician" data-vtype="aadhaar">AC / Appliance Technician</option>
+                    <option value="Cleaner" data-vtype="aadhaar">Home &amp; Office Cleaner</option>
+                    <option value="Painter" data-vtype="aadhaar">Painter</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn primary-glow-btn full-width">
+            Proceed to Verification <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- STEP 2: DYNAMIC VERIFICATION (DOCUMENT FOR QUALIFIED / AADHAAR FOR LOCAL) -->
+        <form id="provStep2Form" class="auth-form" style="display: none;">
+          <h2 id="verifyHeading">One-Time Verification</h2>
+          <p id="verifySubheading">Complete verification to activate your Provider account.</p>
+
+          <!-- Block A: Qualified Profession Document Upload -->
+          <div id="docVerifyBlock" style="display: none;">
+            <div class="verify-notice-box">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <div>
+                <strong>Qualified Profession Verification</strong>
+                <span>Degree, Registration License, or Qualification Certificate upload karein.</span>
+              </div>
+            </div>
+
+            <div class="modern-field" style="margin-top: 12px;">
+              <label for="provRegNumber">License / Registration / Degree ID *</label>
+              <div class="field-input-wrap">
+                <i class="fa-solid fa-id-badge"></i>
+                <input
+                  type="text"
+                  id="provRegNumber"
+                  placeholder="e.g. MCI-45892 / ENG-2021-88 / B.Ed Roll No."
+                />
+              </div>
+            </div>
+
+            <div class="modern-field" style="margin-top: 12px;">
+              <label>Upload Qualification Document (PDF, JPG, PNG) *</label>
+              <div class="doc-upload-box" id="docUploadBox">
+                <input type="file" id="provDocInput" accept=".pdf,image/*" hidden />
+                <i class="fa-solid fa-file-arrow-up"></i>
+                <p id="docFileNameText">Click to upload Degree / Certificate</p>
+                <span>Max 5 MB • Stored locally for verification</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block B: Local Profession Aadhaar Verification -->
+          <div id="aadhaarVerifyBlock" style="display: none;">
+            <div class="verify-notice-box">
+              <i class="fa-solid fa-fingerprint"></i>
+              <div>
+                <strong>Local Provider Aadhaar Verification</strong>
+                <span>One-time 12-digit Aadhaar number aur OTP verification zaroori hai.</span>
+              </div>
+            </div>
+
+            <div class="modern-field" style="margin-top: 12px;">
+              <label for="provAadhaarNum">12-Digit Aadhaar Number *</label>
+              <div class="field-input-wrap">
+                <i class="fa-solid fa-address-card"></i>
+                <input
+                  type="text"
+                  id="provAadhaarNum"
+                  inputmode="numeric"
+                  maxlength="12"
+                  placeholder="XXXX XXXX XXXX"
+                />
+              </div>
+            </div>
+
+            <div class="modern-field" style="margin-top: 12px;">
+              <label>Aadhaar Card Photo (Optional)</label>
+              <div class="doc-upload-box" id="aadhaarUploadBox">
+                <input type="file" id="provAadhaarInput" accept="image/*,.pdf" hidden />
+                <i class="fa-solid fa-id-card"></i>
+                <p id="aadhaarFileNameText">Upload Aadhaar Front (Optional)</p>
+                <span>PNG, JPG or PDF</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-btn-row">
+            <button type="button" class="btn outline-btn" id="backToStep1Btn">
+              <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+            <button type="submit" class="btn primary-glow-btn" style="flex: 1;">
+              Send One-Time OTP <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- STEP 3: ONE-TIME OTP VERIFICATION -->
+        <form id="provStep3Form" class="auth-form" style="display: none;">
+          <h2>One-Time OTP Verification</h2>
+          <p class="otp-info">
+            OTP sent to <strong id="provDisplayPhone">+91 XXXXXXXXXX</strong>
+          </p>
+          <div class="modern-field">
+            <label for="provAuthOtp">Enter 6-Digit OTP (Demo: 123456) *</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-shield-halved"></i>
+              <input
+                type="text"
+                id="provAuthOtp"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="123456"
+                required
+              />
+            </div>
+          </div>
+          <div class="auth-btn-row">
+            <button type="button" class="btn outline-btn" id="backToStep2Btn">
+              <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+            <button type="submit" class="btn primary-glow-btn" style="flex: 1;">
+              Verify &amp; Open Dashboard <i class="fa-solid fa-circle-check"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MAIN DASHBOARD WRAPPER -->
+    <div class="dashboard-container">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="../HTML/index.html" class="logo">
+            <span class="logo-icon">S</span>
+            <span>ServSite</span>
+          </a>
+          <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="user-profile-summary">
+          <div class="avatar-circle avatar-lg" id="sidebarAvatarWrap">
+            <div class="avatar-fallback" id="sidebarAvatarFallback">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <img alt="Provider" id="sidebarUserImg" style="display: none;" />
+            <span class="online-dot" id="sidebarOnlineDot"></span>
+          </div>
+          <h4 id="sidebarUserName">Provider</h4>
+          <p id="sidebarUserEmail">Not signed in</p>
+          <div class="sidebar-role-badges">
+            <span class="provider-role-badge"><i class="fa-solid fa-briefcase"></i> Provider</span>
+            <span class="member-badge" id="sidebarVerifiedBadge" style="display: none;">
+              <i class="fa-solid fa-circle-check"></i> Verified
+            </span>
+          </div>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="#" class="menu-link active" data-target="section-jobs">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              <span>Job Requests &amp; Work</span>
+              <span class="nav-pill" id="jobsCountPill">2</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-link" data-target="section-browse">
+              <i class="fa-solid fa-compass"></i>
+              <span>Use Other Services</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-link" data-target="section-bookings">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>My Personal Bookings</span>
+              <span class="nav-pill" id="myBookingsPill">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-link" data-target="section-profile">
+              <i class="fa-solid fa-id-card-clip"></i>
+              <span>Provider Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-link" data-target="section-support">
+              <i class="fa-solid fa-headset"></i>
+              <span>Support &amp; Help</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-link" data-target="section-settings">
+              <i class="fa-solid fa-sliders"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-footer">
+          <a href="#" id="logoutBtn" class="logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="dash-topbar">
+          <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="location-badge">
+              <i class="fa-solid fa-location-dot"></i>
+              <span id="currentLocText">Detecting location...</span>
+              <button id="refreshLocBtn" title="Update Location" aria-label="Refresh Location">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="availability-pill">
+              <span id="availabilityLabel">Available</span>
+              <label class="switch switch-sm">
+                <input type="checkbox" id="availabilityToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <button class="icon-pill-btn" id="quickSettingsBtn" title="Settings">
+              <i class="fa-solid fa-gear"></i>
+            </button>
+            <div class="dash-user-info" id="topbarProfileTrigger" title="Go to Provider Profile">
+              <div class="user-text-meta">
+                <span id="topUserName">Provider</span>
+                <small id="topUserProfession">Provider</small>
+              </div>
+              <div class="avatar-circle avatar-sm" id="topAvatarWrap">
+                <div class="avatar-fallback" id="topAvatarFallback">
+                  <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <img alt="Provider" id="topUserImg" style="display: none;" />
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- SECTION 1: PROVIDER JOBS & EARNINGS -->
+        <section class="dash-section active" id="section-jobs">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon cyan"><i class="fa-solid fa-bell-concierge"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">New Requests</span>
+                <h3 id="statPendingJobs">2</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon mint"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Completed Jobs</span>
+                <h3 id="statCompletedJobs">12</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon gold"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Total Earnings</span>
+                <h3 id="statEarnings">₹6,450</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon violet"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Verification</span>
+                <h3 id="statVerifyStatus">Verified</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header-flex">
+            <div>
+              <h2>Incoming &amp; Active Customer Jobs</h2>
+              <p class="section-subtitle">
+                Accept nearby requests, update live progress, or chat with customers
+              </p>
+            </div>
+            <div class="booking-filter-tabs" id="jobFilterTabs">
+              <button class="filter-tab active" data-jstatus="all">All</button>
+              <button class="filter-tab" data-jstatus="pending">New Requests</button>
+              <button class="filter-tab" data-jstatus="active">Active</button>
+              <button class="filter-tab" data-jstatus="completed">Completed</button>
+            </div>
+          </div>
+
+          <div id="providerJobsContainer" class="bookings-list-container"></div>
+        </section>
+
+        <!-- SECTION 2: USE OTHER SERVICES (PROVIDER AS A CUSTOMER) -->
+        <section class="dash-section" id="section-browse">
+          <div class="section-banner">
+            <span class="banner-tag">
+              <i class="fa-solid fa-sparkles"></i> Provider Perks • Book Any Service
+            </span>
+            <h1>Use Other Local Services</h1>
+            <p>
+              As a ServSite Provider, you can also hire doctors, electricians, plumbers, or tutors anytime
+            </p>
+            <div class="search-box-large">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="customerSearchInput"
+                placeholder="Search doctor, plumber, electrician, tutor..."
+              />
+              <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div class="category-chips" id="categoryChips">
+              <button class="chip active" data-category="all">All Services</button>
+              <button class="chip" data-category="repair">Home Repair</button>
+              <button class="chip" data-category="health">Healthcare</button>
+              <button class="chip" data-category="education">Education</button>
+            </div>
+          </div>
+
+          <div class="services-category-grid" id="customerServiceGrid">
+            <div
+              class="service-card-item"
+              data-service="electrician"
+              data-category="repair"
+              data-price="₹299 onwards"
+            >
+              <div class="service-card-badge">Popular</div>
+              <img src="../images/electrician.jpeg" alt="Electrician" />
+              <h3>Electrician</h3>
+              <p>Wiring, fan, inverter &amp; appliance repair</p>
+              <div class="service-meta-row">
+                <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.8</span>
+                <span class="price-tag">Est. ₹299+</span>
+              </div>
+              <button class="btn primary-glow-btn book-trigger-btn">Book Service</button>
+            </div>
+
+            <div
+              class="service-card-item"
+              data-service="plumber"
+              data-category="repair"
+              data-price="₹249 onwards"
+            >
+              <img src="../images/plumber.jpeg" alt="Plumber" />
+              <h3>Plumber</h3>
+              <p>Leaking pipes, taps, tank &amp; drainage</p>
+              <div class="service-meta-row">
+                <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.7</span>
+                <span class="price-tag">Est. ₹249+</span>
+              </div>
+              <button class="btn primary-glow-btn book-trigger-btn">Book Service</button>
+            </div>
+
+            <div
+              class="service-card-item"
+              data-service="doctor"
+              data-category="health"
+              data-price="₹499 consultation"
+            >
+              <div class="service-card-badge">Verified</div>
+              <img src="../images/doctor.jpeg" alt="Doctor" />
+              <h3>Doctor</h3>
+              <p>Home visit &amp; online physician consults</p>
+              <div class="service-meta-row">
+                <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.9</span>
+                <span class="price-tag">Est. ₹499+</span>
+              </div>
+              <button class="btn primary-glow-btn book-trigger-btn">Book Service</button>
+            </div>
+
+            <div
+              class="service-card-item"
+              data-service="tutor"
+              data-category="education"
+              data-price="₹399/session"
+            >
+              <img src="../images/teacher.jpeg" alt="Tutor" />
+              <h3>Tutor</h3>
+              <p>Home &amp; online subject expert tuition</p>
+              <div class="service-meta-row">
+                <span class="rating-pill"><i class="fa-solid fa-star"></i> 4.8</span>
+                <span class="price-tag">Est. ₹399/s</span>
+              </div>
+              <button class="btn primary-glow-btn book-trigger-btn">Book Service</button>
+            </div>
+          </div>
+
+          <div class="empty-state" id="noServicesFound" style="display: none;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h4>No matching services found</h4>
+            <p>Try another keyword or reset the category filter.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 3: PROVIDER'S PERSONAL BOOKINGS (WHEN USING OTHER SERVICES) -->
+        <section class="dash-section" id="section-bookings">
+          <div class="section-header-flex">
+            <div>
+              <h2>My Personal Service Bookings</h2>
+              <p class="section-subtitle">
+                Services you booked from other professionals on ServSite
+              </p>
+            </div>
+          </div>
+          <div id="myBookingsContainer" class="bookings-list-container"></div>
+        </section>
+
+        <!-- SECTION 4: PROVIDER PROFILE (WITH "PROVIDER" BADGE + VERIFICATION + CIRCULAR PHOTO) -->
+        <section class="dash-section" id="section-profile">
+          <div class="section-header-flex">
+            <div class="profile-title-with-role">
+              <h2>Provider Profile</h2>
+              <span class="provider-role-badge large">
+                <i class="fa-solid fa-briefcase"></i> Provider
+              </span>
+            </div>
+            <div class="completion-pill">
+              <span>Profile Completion</span>
+              <strong id="profileCompletionPct">50%</strong>
+            </div>
+          </div>
+
+          <div class="profile-progress-card">
+            <div class="progress-header">
+              <span><i class="fa-solid fa-chart-line"></i> Complete your provider profile to get more bookings</span>
+              <span id="profileCompletionText">4 of 8 fields completed</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="profileProgressFill" style="width: 50%;"></div>
+            </div>
+          </div>
+
+          <div class="profile-layout-grid">
+            <!-- LEFT: PHOTO + VERIFICATION STATUS CARD -->
+            <div class="profile-card-box">
+              <h3><i class="fa-solid fa-camera-retro"></i> Provider Photo</h3>
+              <p class="muted-text">
+                Any image resolution automatically crops into a clean circle.
+              </p>
+
+              <div class="modern-avatar-stage">
+                <div
+                  class="avatar-circle avatar-xl interactive-avatar"
+                  id="profileAvatarWrap"
+                  title="Click to upload photo"
+                >
+                  <div class="avatar-fallback" id="profileAvatarFallback">
+                    <i class="fa-solid fa-user-tie"></i>
+                  </div>
+                  <img alt="Provider" id="profileImgDisplay" style="display: none;" />
+                  <div class="avatar-hover-overlay">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Update</span>
+                  </div>
+                </div>
+
+                <div class="profile-identity-meta">
+                  <div class="name-role-inline">
+                    <h3 id="profileNameDisplay">Provider Name</h3>
+                    <span class="provider-role-badge">Provider</span>
+                  </div>
+                  <p id="profileEmailDisplay">provider@example.com</p>
+                  <div class="verified-badges-row">
+                    <span class="v-badge" id="profileVerifyBadge">
+                      <i class="fa-solid fa-shield-check"></i> Verified
+                    </span>
+                    <span class="v-badge" id="profileProfBadge">Profession</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="photo-dropzone" id="photoDropzone">
+                <input type="file" id="profileImageInput" accept="image/*" hidden />
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <p><strong>Click to upload</strong> or drag &amp; drop</p>
+                <span>PNG, JPG, WEBP (Any resolution supported)</span>
+              </div>
+
+              <div class="photo-actions-row">
+                <button type="button" class="btn outline-btn" id="triggerPhotoUploadBtn">
+                  <i class="fa-solid fa-image"></i> Choose Photo
+                </button>
+                <button
+                  type="button"
+                  class="btn outline-btn"
+                  id="adjustPhotoBtn"
+                  style="display: none;"
+                >
+                  <i class="fa-solid fa-crop-simple"></i> Adjust
+                </button>
+                <button
+                  type="button"
+                  class="btn danger-outline-btn"
+                  id="removePhotoBtn"
+                  style="display: none;"
+                >
+                  <i class="fa-solid fa-trash-can"></i> Remove
+                </button>
+              </div>
+
+              <div class="settings-divider"></div>
+
+              <!-- Verification Summary Box -->
+              <div class="verification-summary-card">
+                <h4><i class="fa-solid fa-file-shield"></i> Verification Details</h4>
+                <p id="verifyMethodSummary">Method: Pending</p>
+                <p id="verifyIdentifierSummary">ID: --</p>
+              </div>
+            </div>
+
+            <!-- RIGHT: ADVANCED PROVIDER PROFILE FORM -->
+            <div class="profile-card-box">
+              <h3><i class="fa-solid fa-user-gear"></i> Professional &amp; Contact Details</h3>
+              <form id="profileUpdateForm" class="modern-form-grid">
+                <div class="modern-field">
+                  <label for="profName">Full Name *</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="profName" required />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profEmail">Email Address *</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="profEmail" required />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profPhone">Primary Mobile *</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <input type="tel" id="profPhone" inputmode="numeric" maxlength="10" required />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profProfession">Primary Profession</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <input type="text" id="profProfession" readonly />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profExperience">Experience (Years)</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-award"></i>
+                    <input type="number" id="profExperience" min="0" max="60" placeholder="e.g. 5" />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profBaseRate">Starting Service Charge (₹)</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    <input type="number" id="profBaseRate" min="50" placeholder="e.g. 299" />
+                  </div>
+                </div>
+
+                <div class="modern-field full-span">
+                  <div class="label-with-action">
+                    <label for="profAddress">Service Area / Base Address</label>
+                    <button type="button" class="mini-gps-btn" id="profGpsBtn">
+                      <i class="fa-solid fa-location-crosshairs"></i> Auto-fill GPS
+                    </button>
+                  </div>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" id="profAddress" placeholder="Shop/Home address, area" />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profCity">City</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-city"></i>
+                    <input type="text" id="profCity" placeholder="e.g. Muzaffarpur" />
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="profServiceRadius">Service Radius (km)</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-compass"></i>
+                    <select id="profServiceRadius">
+                      <option value="5">Within 5 km</option>
+                      <option value="10">Within 10 km</option>
+                      <option value="20">Within 20 km</option>
+                      <option value="35">Within 35 km</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="modern-field full-span">
+                  <label for="profBio">Skills &amp; Bio (Shown to Customers)</label>
+                  <div class="field-input-wrap textarea-wrap">
+                    <textarea
+                      id="profBio"
+                      rows="3"
+                      placeholder="Describe your expertise, certifications, and working hours..."
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="full-span form-actions-end">
+                  <button type="submit" class="btn primary-glow-btn">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Provider Profile
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: SUPPORT -->
+        <section class="dash-section" id="section-support">
+          <div class="section-header-flex">
+            <div>
+              <h2>Provider Support &amp; Help</h2>
+              <p class="section-subtitle">Need help with payouts, verification, or a customer?</p>
+            </div>
+          </div>
+
+          <div class="support-layout-grid">
+            <div class="support-box">
+              <h3><i class="fa-solid fa-life-ring"></i> Raise Support Ticket</h3>
+              <form id="supportForm" class="modern-form-grid" style="margin-top: 16px;">
+                <div class="modern-field">
+                  <label for="supportCategory">Issue Category</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-tag"></i>
+                    <select id="supportCategory">
+                      <option value="Payout & Earnings">Payout &amp; Earnings</option>
+                      <option value="Verification / Document">Verification / Document</option>
+                      <option value="Customer Issue">Customer Issue</option>
+                      <option value="App & Account">App / Account Issue</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="modern-field">
+                  <label for="supportPriority">Priority</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-flag"></i>
+                    <select id="supportPriority">
+                      <option value="Normal">Normal</option>
+                      <option value="High">High (Urgent)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="modern-field full-span">
+                  <label for="supportDesc">Describe your issue *</label>
+                  <div class="field-input-wrap textarea-wrap">
+                    <textarea id="supportDesc" rows="4" placeholder="Write details..." required></textarea>
+                  </div>
+                </div>
+
+                <div class="full-span">
+                  <button type="submit" class="btn primary-glow-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Ticket
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="support-box">
+              <h3><i class="fa-solid fa-ticket"></i> Recent Tickets</h3>
+              <div id="supportTicketsList" class="tickets-list">
+                <p class="muted-text">No support tickets raised yet.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: COMPREHENSIVE SETTINGS -->
+        <section class="dash-section" id="section-settings">
+          <div class="section-header-flex">
+            <div>
+              <h2>Provider &amp; Account Settings</h2>
+              <p class="section-subtitle">
+                Manage job alerts, privacy, payouts, theme, and verification data
+              </p>
+            </div>
+            <button type="button" class="btn outline-btn" id="resetSettingsBtn">
+              <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+            </button>
+          </div>
+
+          <div class="settings-nav-pills" id="settingsTabs">
+            <button class="settings-tab active" data-stab="stab-notifications">
+              <i class="fa-solid fa-bell"></i> Notifications
+            </button>
+            <button class="settings-tab" data-stab="stab-security">
+              <i class="fa-solid fa-shield-halved"></i> Privacy &amp; Security
+            </button>
+            <button class="settings-tab" data-stab="stab-preferences">
+              <i class="fa-solid fa-palette"></i> Preferences &amp; Theme
+            </button>
+            <button class="settings-tab" data-stab="stab-payouts">
+              <i class="fa-solid fa-wallet"></i> Payouts &amp; Work
+            </button>
+            <button class="settings-tab" data-stab="stab-account">
+              <i class="fa-solid fa-database"></i> Data &amp; Account
+            </button>
+          </div>
+
+          <div class="settings-panel active" id="stab-notifications">
+            <div class="settings-box">
+              <h3><i class="fa-solid fa-bell"></i> Job &amp; Customer Alerts</h3>
+              <div class="settings-list">
+                <div class="setting-option">
+                  <div>
+                    <h4>Instant Job Request Alerts</h4>
+                    <p>Ring &amp; notify immediately when a nearby customer books your service</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="jobAlerts" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="setting-option">
+                  <div>
+                    <h4>SMS &amp; WhatsApp Job Summaries</h4>
+                    <p>Receive customer address and booking OTP via WhatsApp/SMS</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="smsAlerts" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="setting-option">
+                  <div>
+                    <h4>Payout &amp; Settlement Emails</h4>
+                    <p>Send weekly earnings statement to your registered email</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="payoutEmails" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="setting-option">
+                  <div>
+                    <h4>Personal Booking Updates</h4>
+                    <p>Alerts when you book other services as a customer</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="personalAlerts" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel" id="stab-security">
+            <div class="settings-box">
+              <h3><i class="fa-solid fa-lock"></i> Security &amp; Privacy</h3>
+              <div class="settings-list">
+                <div class="setting-option">
+                  <div>
+                    <h4>Two-Factor Authentication (2FA)</h4>
+                    <p>Require OTP verification when signing in on a new browser</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="twoFactorAuth" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="setting-option">
+                  <div>
+                    <h4>Mask Personal Mobile Number</h4>
+                    <p>Use ServSite virtual relay number when calling customers</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="maskPhone" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="setting-option">
+                  <div>
+                    <h4>Show Verified Badge Publicly</h4>
+                    <p>Display your verification status on customer search cards</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="showVerifiedBadge" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="settings-divider"></div>
+              <h4>Update Password</h4>
+              <form id="changePasswordForm" class="modern-form-grid" style="margin-top: 14px;">
+                <div class="modern-field">
+                  <label for="newPass">New Password</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="newPass" minlength="6" placeholder="Min 6 chars" required />
+                  </div>
+                </div>
+                <div class="modern-field">
+                  <label for="confirmPass">Confirm Password</label>
+                  <div class="field-input-wrap">
+                    <i class="fa-solid fa-check-double"></i>
+                    <input type="password" id="confirmPass" placeholder="Re-enter" required />
+                  </div>
+                </div>
+                <div class="modern-field full-span form-actions-end">
+                  <button type="submit" class="btn primary-glow-btn">Update Password</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="settings-panel" id="stab-preferences">
+            <div class="settings-box">
+              <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Appearance &amp; Language</h3>
+              <div class="settings-list">
+                <div class="setting-option">
+                  <div>
+                    <h4>Dashboard Language</h4>
+                    <p>Choose your preferred display language</p>
+                  </div>
+                  <select id="settingLanguage" class="setting-select">
+                    <option value="en">English (Default)</option>
+                    <option value="hi-en">Hinglish</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                  </select>
+                </div>
+
+                <div class="setting-option">
+                  <div>
+                    <h4>Accent Theme Color</h4>
+                    <p>Personalize your provider dashboard theme</p>
+                  </div>
+                  <div class="accent-swatches" id="accentSwatches">
+                    <button
+                      type="button"
+                      class="swatch active"
+                      data-theme="ocean"
+                      style="background: linear-gradient(135deg, #49d6ff, #67f7d4);"
+                      title="Ocean Mint"
+                    ></button>
+                    <button
+                      type="button"
+                      class="swatch"
+                      data-theme="indigo"
+                      style="background: linear-gradient(135deg, #6366f1, #a855f7);"
+                      title="Royal Indigo"
+                    ></button>
+                    <button
+                      type="button"
+                      class="swatch"
+                      data-theme="emerald"
+                      style="background: linear-gradient(135deg, #10b981, #34d399);"
+                      title="Emerald Pro"
+                    ></button>
+                    <button
+                      type="button"
+                      class="swatch"
+                      data-theme="amber"
+                      style="background: linear-gradient(135deg, #f59e0b, #fbbf24);"
+                      title="Amber Gold"
+                    ></button>
+                  </div>
+                </div>
+
+                <div class="setting-option">
+                  <div>
+                    <h4>Compact Sidebar</h4>
+                    <p>Use slimmer sidebar width on desktop</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="compactSidebar" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel" id="stab-payouts">
+            <div class="settings-box">
+              <h3><i class="fa-solid fa-wallet"></i> Payout &amp; Work Preferences</h3>
+              <div class="settings-list">
+                <div class="setting-option">
+                  <div>
+                    <h4>Preferred Payout Mode</h4>
+                    <p>Where ServSite settles your completed job earnings</p>
+                  </div>
+                  <select id="settingPayoutMode" class="setting-select">
+                    <option value="UPI Instant">UPI Instant Transfer</option>
+                    <option value="Bank NEFT">Bank Account (IMPS/NEFT)</option>
+                    <option value="Cash Direct">Direct Cash from Customer</option>
+                  </select>
+                </div>
+                <div class="setting-option">
+                  <div>
+                    <h4>Auto-Accept Within 3 km</h4>
+                    <p>Automatically accept matching requests close to your GPS</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="autoAcceptNearby" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="setting-option">
+                  <div>
+                    <h4>Auto-Detect GPS on Startup</h4>
+                    <p>Keep your live service area updated when dashboard opens</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" class="setting-toggle" data-key="autoGps" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel" id="stab-account">
+            <div class="settings-box">
+              <h3><i class="fa-solid fa-database"></i> Data Export &amp; Account</h3>
+              <div class="settings-list">
+                <div class="setting-option">
+                  <div>
+                    <h4>Export Provider Data (JSON)</h4>
+                    <p>Download your profile, verification status, jobs, and bookings</p>
+                  </div>
+                  <button type="button" class="btn outline-btn" id="exportDataBtn">
+                    <i class="fa-solid fa-download"></i> Download JSON
+                  </button>
+                </div>
+                <div class="setting-option danger-zone-row">
+                  <div>
+                    <h4>Delete Provider Account</h4>
+                    <p>Remove your local provider profile and reset verification</p>
+                  </div>
+                  <button type="button" class="btn danger-outline-btn" id="deleteAccountBtn">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Delete Account
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- BOOK OTHER SERVICE MODAL (PROVIDER AS CUSTOMER) -->
+    <div class="booking-modal" id="customerBookingModal">
+      <div class="booking-box">
+        <button class="close-modal" id="closeCustModal" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2 id="modalServiceTitle">Book Service</h2>
+        <p id="modalServicePrice" class="modal-price-hint"></p>
+
+        <form id="customerBookingForm" class="modern-form-grid">
+          <div class="modern-field">
+            <label for="custBookName">Your Name *</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="custBookName" required />
+            </div>
+          </div>
+
+          <div class="modern-field">
+            <label for="custBookPhone">Mobile Number *</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="tel" id="custBookPhone" inputmode="numeric" maxlength="10" required />
+            </div>
+          </div>
+
+          <div class="modern-field full-span">
+            <label for="custBookLocation">Service Address *</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-location-dot"></i>
+              <input type="text" id="custBookLocation" placeholder="Enter address" required />
+            </div>
+          </div>
+
+          <div class="modern-field full-span">
+            <label for="custProblemDesc">Describe what you need *</label>
+            <div class="field-input-wrap textarea-wrap">
+              <textarea id="custProblemDesc" rows="3" placeholder="Write details..." required></textarea>
+            </div>
+          </div>
+
+          <div class="full-span">
+            <button type="submit" class="btn primary-glow-btn full-width">
+              <i class="fa-solid fa-check-circle"></i> Confirm Booking
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- LIVE CHAT MODAL -->
+    <div class="booking-modal" id="chatModal">
+      <div class="booking-box chat-modal-box">
+        <button class="close-modal" id="closeChatModal" aria-label="Close chat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="chat-header-bar">
+          <div class="avatar-circle avatar-sm">
+            <div class="avatar-fallback" id="chatAvatarFallback">C</div>
+          </div>
+          <div>
+            <h3 id="chatPeerName">Customer</h3>
+            <span class="chat-online-status"><i class="fa-solid fa-circle"></i> Active Chat</span>
+          </div>
+        </div>
+        <div class="chat-messages-box" id="chatMessages">
+          <div class="chat-msg provider">Hello! Please let me know when you will arrive.</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInputMsg" placeholder="Reply to customer..." />
+          <button type="button" class="btn primary-glow-btn" id="sendChatBtn">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODERN PHOTO CROP MODAL -->
+    <div class="booking-modal" id="photoCropModal">
+      <div class="booking-box crop-modal-box">
+        <button class="close-modal" id="closeCropModal" aria-label="Close photo editor">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2><i class="fa-solid fa-circle-user"></i> Adjust Provider Photo</h2>
+        <p class="muted-text">Any resolution automatically fits into a clean circle.</p>
+
+        <div class="crop-preview-stage">
+          <canvas id="cropCanvas" width="320" height="320"></canvas>
+        </div>
+
+        <div class="crop-controls">
+          <div class="zoom-control-row">
+            <i class="fa-solid fa-magnifying-glass-minus"></i>
+            <input type="range" id="cropZoomSlider" min="1" max="2.5" step="0.05" value="1" />
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+          </div>
+          <p class="crop-hint"><i class="fa-solid fa-hand"></i> Drag image to reposition</p>
+        </div>
+
+        <div class="crop-modal-actions">
+          <button type="button" class="btn outline-btn" id="resetCropBtn">Reset</button>
+          <button type="button" class="btn primary-glow-btn" id="saveCroppedPhotoBtn">
+            <i class="fa-solid fa-check"></i> Save Circular Photo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../JavaScript/provider.js"></script>
+  </body>
+</html>

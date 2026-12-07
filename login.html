@@ -3,15 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="login.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="shortcut icon" href="TransparentLogo.png" type="image/x-icon">
-
-    <title>Login page</title>
+    <link rel="shortcut icon" href="TransparentLogo.png" type="image/x-icon" />
+    <title>Login | ServSite</title>
   </head>
   <body>
     <header class="header">
@@ -25,7 +24,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="Contact.html">Contact Us</a></li>
 
           <li class="mobile-login">
             <a href="login.html" class="btn">Login</a>
@@ -48,7 +47,7 @@
           </div>
         </div>
 
-        <div class="hamburger" id="hamburger">
+        <div class="hamburger" id="hamburger" aria-label="Toggle navigation menu" role="button" tabindex="0">
           <span></span>
           <span></span>
           <span></span>
@@ -58,133 +57,198 @@
       </nav>
     </header>
 
-    <div class="container" id="container">
-      <!-- SIGN UP -->
-      <div class="form-container sign-up">
-        <form id="signupForm">
-          <h1>Create Account</h1>
-          <div class="social-icons">
-            <a href="#" class="icon"><i class="fa-brands fa-google"></i></a>
-            <a href="#" class="icon"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#" class="icon"
-              ><i class="fa-brands fa-linkedin-in"></i
-            ></a>
-          </div>
-
-          <span>or use your email for registration</span>
-
-          <input type="text" placeholder="Name" required />
-          <input type="email" placeholder="Email" required />
-
-          <!-- ROLE SELECTION DROPDOWN -->
-          <div class="role-selection-wrapper">
-            <select id="userRole" required>
-              <option value="" disabled selected>Choose a Role</option>
-              <option value="provider">Provider</option>
-              <option value="seeker">Seeker</option>
-            </select>
-            <!-- PROVIDER SERVICE LIST -->
-            <div
-              class="role-selection-wrapper"
-              id="providerServicesWrapper"
-              style="display: none"
-            >
-              <select id="providerService">
-                <option value="" disabled selected>Select Provider Type</option>
-                <option value="doctor">Doctor</option>
-                <option value="plumber">Plumber</option>
-                <option value="electrician">Electrician</option>
-                <option value="tutor">Tutor</option>
-                <option value="cleaner">Cleaner</option>
-                <option value="Mechanic">Mechanics</option>
-                <option value="automobile">Automobile</option>
-                <option value="Artist">Make-up Artist</option>
-              </select>
+    <main class="auth-page-wrap">
+      <div class="container" id="container">
+        <!-- MOBILE TOP HEADER & TAB SWITCHER (Visible only on mobile) -->
+        <div class="mobile-auth-header">
+          <div class="mobile-brand-pill">
+            <span class="mobile-brand-icon">
+              <i class="fa-solid fa-bolt"></i>
+            </span>
+            <div class="mobile-brand-text">
+              <strong>ServSite</strong>
+              <small>Trusted Local Services</small>
             </div>
           </div>
-
-          <!-- PASSWORD FIELD WITH HINT & STRENGTH METER -->
-          <div class="password-box">
-            <input
-              type="password"
-              id="signupPassword"
-              placeholder="Password"
-              required
-            />
-            <i
-              class="fa-solid fa-eye togglePassword"
-              data-target="signupPassword"
-            ></i>
-          </div>
-          <small class="password-hint"
-            >Must contain text, number, and special character.</small
-          >
-
-          <!-- STRENGTH METER -->
-          <div class="strength-container">
-            <div class="strength-bar" id="strengthBar"></div>
-            <span class="strength-text" id="strengthText"></span>
-          </div>
-
-          <button type="submit">Sign Up</button>
-        </form>
-      </div>
-
-      <!-- SIGN IN -->
-      <div class="form-container sign-in">
-        <form id="loginForm">
-          <h1>Sign In</h1>
-          <div class="social-icons">
-            <a href="#" class="icon"><i class="fa-brands fa-google"></i></a>
-            <a href="#" class="icon"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#" class="icon"
-              ><i class="fa-brands fa-linkedin-in"></i
-            ></a>
-          </div>
-
-          <span>or use your email and password</span>
-
-          <input type="email" placeholder="Email" required />
-
-          <!-- PASSWORD FIELD -->
-          <div class="password-box">
-            <input
-              type="password"
-              id="loginPassword"
-              placeholder="Password"
-              required
-            />
-            <i
-              class="fa-solid fa-eye togglePassword"
-              data-target="loginPassword"
-            ></i>
-          </div>
-
-          <a href="forget.html">Forget Your Password?</a>
-          <button type="submit">Sign In</button>
-        </form>
-      </div>
-
-      <!-- TOGGLE PANEL -->
-      <div class="toggle-container">
-        <div class="toggle">
-          <div class="toggel-panel toggle-left">
-            <h1>Welcome Back!</h1>
-            <p>Enter your personal details to use all of site features</p>
-            <button class="hidden" id="login">Sign In</button>
-          </div>
-          <div class="toggel-panel toggle-right">
-            <h1>Hello Friends!</h1>
-            <p>
-              Register with your personal details to use all of site features
-            </p>
-            <button class="hidden" id="register">Sign Up</button>
+          <div class="mobile-tab-switch" role="tablist">
+            <button type="button" class="mobile-tab-btn active" id="mobileTabSignIn">Sign In</button>
+            <button type="button" class="mobile-tab-btn" id="mobileTabSignUp">Sign Up</button>
           </div>
         </div>
+
+        <!-- SIGN UP -->
+        <div class="form-container sign-up">
+          <form id="signupForm">
+            <h1>Create Account</h1>
+            <div class="social-icons">
+              <a href="#" class="icon social-login-btn" data-provider="Google" aria-label="Continue with Google" title="Continue with Google">
+                <i class="fa-brands fa-google"></i>
+              </a>
+              <a href="#" class="icon social-login-btn" data-provider="Facebook" aria-label="Continue with Facebook" title="Continue with Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="#" class="icon social-login-btn" data-provider="LinkedIn" aria-label="Continue with LinkedIn" title="Continue with LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+
+            <span>or use your email for registration</span>
+
+            <input type="text" id="signupName" placeholder="Full Name" required />
+            <input type="email" id="signupEmail" placeholder="Email Address" required />
+
+            <!-- ROLE SELECTION DROPDOWN -->
+            <div class="role-selection-wrapper">
+              <select id="userRole" required>
+                <option value="" disabled selected>Choose a Role</option>
+                <option value="provider">Provider</option>
+                <option value="seeker">Seeker (Customer)</option>
+              </select>
+
+              <!-- PROVIDER SERVICE LIST -->
+              <div
+                class="role-selection-wrapper"
+                id="providerServicesWrapper"
+                style="display: none"
+              >
+                <select id="providerService">
+                  <option value="" disabled selected>Select Provider Type</option>
+                  <option value="Doctor">Doctor</option>
+                  <option value="Plumber">Plumber</option>
+                  <option value="Electrician">Electrician</option>
+                  <option value="Tutor">Tutor</option>
+                  <option value="Cleaner">Cleaner</option>
+                  <option value="Engineer">Engineer</option>
+                  <option value="Carpenter">Carpenter</option>
+                  <option value="AC Technician">AC Technician</option>
+                  <option value="Painter">Painter</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- PASSWORD FIELD WITH HINT & STRENGTH METER -->
+            <div class="password-box">
+              <input
+                type="password"
+                id="signupPassword"
+                placeholder="Password"
+                required
+              />
+              <i
+                class="fa-solid fa-eye togglePassword"
+                data-target="signupPassword"
+              ></i>
+            </div>
+            <small class="password-hint">Must contain text, number, and special character.</small>
+
+            <!-- STRENGTH METER -->
+            <div class="strength-container">
+              <div class="strength-bar" id="strengthBar"></div>
+              <span class="strength-text" id="strengthText"></span>
+            </div>
+
+            <button type="submit">Sign Up</button>
+          </form>
+        </div>
+
+        <!-- SIGN IN -->
+        <div class="form-container sign-in">
+          <form id="loginForm">
+            <h1>Sign In</h1>
+            <div class="social-icons">
+              <a href="#" class="icon social-login-btn" data-provider="Google" aria-label="Sign in with Google" title="Sign in with Google">
+                <i class="fa-brands fa-google"></i>
+              </a>
+              <a href="#" class="icon social-login-btn" data-provider="Facebook" aria-label="Sign in with Facebook" title="Sign in with Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="#" class="icon social-login-btn" data-provider="LinkedIn" aria-label="Sign in with LinkedIn" title="Sign in with LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+
+            <span>or use your email and password</span>
+
+            <input type="email" id="loginEmail" placeholder="Email Address" required />
+
+            <!-- PASSWORD FIELD -->
+            <div class="password-box">
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+              />
+              <i
+                class="fa-solid fa-eye togglePassword"
+                data-target="loginPassword"
+              ></i>
+            </div>
+
+            <div class="forgot-row">
+              <a href="forget.html" class="forgot-link">
+                <i class="fa-solid fa-key"></i> Forgot Password?
+              </a>
+            </div>
+
+            <button type="submit">Sign In</button>
+          </form>
+        </div>
+
+        <!-- TOGGLE PANEL -->
+        <div class="toggle-container">
+          <div class="toggle">
+            <div class="toggel-panel toggle-left">
+              <h1>Welcome Back!</h1>
+              <p>Enter your personal details to use all of site features</p>
+              <button type="button" class="hidden" id="login">Sign In</button>
+            </div>
+            <div class="toggel-panel toggle-right">
+              <h1>Hello Friends!</h1>
+              <p>Register with your personal details to use all of site features</p>
+              <button type="button" class="hidden" id="register">Sign Up</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SOCIAL LOGIN MODAL (Google / Facebook / LinkedIn) -->
+    <div class="social-modal-overlay" id="socialModalOverlay">
+      <div class="social-modal-card">
+        <button type="button" class="social-modal-close" id="closeSocialModal" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="social-modal-badge" id="socialModalBadge">
+          <i class="fa-brands fa-google"></i>
+        </div>
+        <h2 id="socialModalTitle">Continue with Google</h2>
+        <p class="social-modal-sub">Enter your account details to continue without a password</p>
+
+        <form id="socialAuthForm" class="social-modal-form">
+          <input type="text" id="socialName" placeholder="Full Name" required />
+          <input type="email" id="socialEmail" placeholder="Email Address" required />
+          <select id="socialRole" required>
+            <option value="seeker" selected>Continue as Customer (Seeker)</option>
+            <option value="provider">Continue as Service Provider</option>
+          </select>
+          <select id="socialProviderType" style="display: none">
+            <option value="" disabled selected>Select Provider Type</option>
+            <option value="Doctor">Doctor</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Tutor">Tutor</option>
+            <option value="Cleaner">Cleaner</option>
+            <option value="Engineer">Engineer</option>
+            <option value="Carpenter">Carpenter</option>
+            <option value="AC Technician">AC Technician</option>
+            <option value="Painter">Painter</option>
+          </select>
+          <button type="submit" class="social-submit-btn">Continue</button>
+        </form>
       </div>
     </div>
 
     <script src="login.js"></script>
-    <!-- <script src="script.js"></script> -->
   </body>
 </html>

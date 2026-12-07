@@ -22,80 +22,6 @@
     <!-- TOAST NOTIFICATION CONTAINER -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- AUTHENTICATION OVERLAY (Shown if not logged in) -->
-    <div class="auth-overlay" id="authOverlay">
-      <div class="auth-card">
-        <div class="auth-brand">
-          <span class="logo-icon">S</span>
-          <span>ServSite</span>
-        </div>
-        <h2>Welcome Back</h2>
-        <p>Sign in to access your customer dashboard, bookings, and profile.</p>
-
-        <form id="loginStep1Form" class="auth-form">
-          <div class="modern-field">
-            <label for="authName">Full Name</label>
-            <div class="field-input-wrap">
-              <i class="fa-solid fa-user"></i>
-              <input type="text" id="authName" placeholder="e.g. Ram Kumar" required />
-            </div>
-          </div>
-          <div class="modern-field">
-            <label for="authEmail">Email Address</label>
-            <div class="field-input-wrap">
-              <i class="fa-solid fa-envelope"></i>
-              <input type="email" id="authEmail" placeholder="ram@example.com" required />
-            </div>
-          </div>
-          <div class="modern-field">
-            <label for="authPhone">Mobile Number</label>
-            <div class="field-input-wrap">
-              <i class="fa-solid fa-phone"></i>
-              <input
-                type="tel"
-                id="authPhone"
-                inputmode="numeric"
-                maxlength="10"
-                placeholder="10-digit mobile number"
-                required
-              />
-            </div>
-          </div>
-          <button type="submit" class="btn primary-glow-btn full-width">
-            Continue with OTP <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </form>
-
-        <form id="loginStep2Form" class="auth-form" style="display: none;">
-          <p class="otp-info">
-            OTP sent to <strong id="displayPhone">+91 XXXXXXXXXX</strong>
-            <a href="#" id="changePhone" class="inline-link">Change</a>
-          </p>
-          <div class="modern-field">
-            <label for="authOtp">Enter 6-Digit OTP (Demo: 123456)</label>
-            <div class="field-input-wrap">
-              <i class="fa-solid fa-shield-halved"></i>
-              <input
-                type="text"
-                id="authOtp"
-                inputmode="numeric"
-                maxlength="6"
-                placeholder="123456"
-                required
-              />
-            </div>
-          </div>
-          <button type="submit" class="btn primary-glow-btn full-width">
-            Verify &amp; Login <i class="fa-solid fa-check"></i>
-          </button>
-        </form>
-
-        <div class="auth-footer-note">
-          <a href="login.html" class="inline-link">Go to main login page</a>
-        </div>
-      </div>
-    </div>
-
     <!-- MAIN DASHBOARD WRAPPER -->
     <div class="dashboard-container" id="dashboardContainer">
       <!-- LEFT SIDEBAR -->
@@ -1118,7 +1044,7 @@
             <div class="avatar-fallback">AS</div>
           </div>
           <div>
-            <h3 id="chatProviderName">Ramesh Sharma</h3>
+            <h3 id="chatProviderName">Amit Sharma</h3>
             <span class="chat-online-status"><i class="fa-solid fa-circle"></i> Online • Verified Pro</span>
           </div>
         </div>
@@ -1167,6 +1093,10 @@
         </div>
       </div>
     </div>
+
+    <footer class="footer">
+      <p>© 2026 ServSite • Designed & Developed by Ram Kumar</p>
+    </footer>
 
     <script src="customer.js"></script>
   </body>

@@ -14,9 +14,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="../CSS/style.css" />
-    <link rel="stylesheet" href="../CSS/provider.css" />
-    <link rel="shortcut icon" href="../images/TransparentLogo.png" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="provider.css" />
+    <link rel="shortcut icon" href="TransparentLogo.png" type="image/x-icon" />
   </head>
   <body>
     <!-- TOAST NOTIFICATIONS -->
@@ -30,84 +30,40 @@
           <span>ServSite <small class="brand-role-tag">Provider</small></span>
         </div>
 
-        <!-- Step Indicator -->
-        <div class="auth-stepper" id="authStepper">
-          <div class="auth-step active" data-step="1">1. Login</div>
-          <div class="auth-step" data-step="2">2. Verification</div>
-          <div class="auth-step" data-step="3">3. OTP</div>
+        <!-- Step Indicator (Verification & OTP only; Login handled by login.html) -->
+        <div class="auth-stepper" id="authStepper" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="auth-step active" data-step="1">1. Verification</div>
+          <div class="auth-step" data-step="2">2. OTP</div>
         </div>
 
-        <!-- STEP 1: BASIC LOGIN & PROFESSION -->
-        <form id="provStep1Form" class="auth-form">
-          <h2>Provider Sign In</h2>
-          <p>Sign in and select your profession to complete one-time verification.</p>
-
-          <div class="modern-form-grid">
-            <div class="modern-field">
-              <label for="provAuthName">Full Name *</label>
-              <div class="field-input-wrap">
-                <i class="fa-solid fa-user"></i>
-                <input type="text" id="provAuthName" placeholder="e.g. Amit Sharma" required />
-              </div>
-            </div>
-
-            <div class="modern-field">
-              <label for="provAuthPhone">Mobile Number *</label>
-              <div class="field-input-wrap">
-                <i class="fa-solid fa-phone"></i>
-                <input
-                  type="tel"
-                  id="provAuthPhone"
-                  inputmode="numeric"
-                  maxlength="10"
-                  placeholder="10-digit mobile"
-                  required
-                />
-              </div>
-            </div>
-
-            <div class="modern-field">
-              <label for="provAuthEmail">Email Address *</label>
-              <div class="field-input-wrap">
-                <i class="fa-solid fa-envelope"></i>
-                <input type="email" id="provAuthEmail" placeholder="amit@example.com" required />
-              </div>
-            </div>
-
-            <div class="modern-field">
-              <label for="provAuthProfession">Your Profession *</label>
-              <div class="field-input-wrap">
-                <i class="fa-solid fa-briefcase"></i>
-                <select id="provAuthProfession" required>
-                  <option value="">Select profession...</option>
-                  <optgroup label="Qualified / Degree Professions (Document Required)">
-                    <option value="Doctor" data-vtype="document">Doctor (MBBS / MD / BAMS)</option>
-                    <option value="Engineer" data-vtype="document">Engineer (B.Tech / Civil / IT)</option>
-                    <option value="Teacher" data-vtype="document">Teacher / Tutor (B.Ed / M.Sc)</option>
-                    <option value="CA / Legal" data-vtype="document">CA / Legal Advisor</option>
-                  </optgroup>
-                  <optgroup label="Local Skilled Services (Aadhaar + OTP)">
-                    <option value="Electrician" data-vtype="aadhaar">Electrician</option>
-                    <option value="Plumber" data-vtype="aadhaar">Plumber</option>
-                    <option value="Carpenter" data-vtype="aadhaar">Carpenter</option>
-                    <option value="AC Technician" data-vtype="aadhaar">AC / Appliance Technician</option>
-                    <option value="Cleaner" data-vtype="aadhaar">Home &amp; Office Cleaner</option>
-                    <option value="Painter" data-vtype="aadhaar">Painter</option>
-                  </optgroup>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <button type="submit" class="btn primary-glow-btn full-width">
-            Proceed to Verification <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </form>
-
-        <!-- STEP 2: DYNAMIC VERIFICATION (DOCUMENT FOR QUALIFIED / AADHAAR FOR LOCAL) -->
-        <form id="provStep2Form" class="auth-form" style="display: none;">
+        <!-- STEP 1 (VERIFICATION): DYNAMIC DOCUMENT FOR QUALIFIED / AADHAAR FOR LOCAL -->
+        <form id="provStep2Form" class="auth-form">
           <h2 id="verifyHeading">One-Time Verification</h2>
           <p id="verifySubheading">Complete verification to activate your Provider account.</p>
+
+          <div class="modern-field" id="verifyProfessionField">
+            <label for="provVerifyProfession">Your Profession *</label>
+            <div class="field-input-wrap">
+              <i class="fa-solid fa-briefcase"></i>
+              <select id="provVerifyProfession" required>
+                <option value="">Select profession...</option>
+                <optgroup label="Qualified / Degree Professions (Document Required)">
+                  <option value="Doctor">Doctor (MBBS / MD / BAMS)</option>
+                  <option value="Engineer">Engineer (B.Tech / Civil / IT)</option>
+                  <option value="Teacher">Teacher / Tutor (B.Ed / M.Sc)</option>
+                  <option value="CA / Legal">CA / Legal Advisor</option>
+                </optgroup>
+                <optgroup label="Local Skilled Services (Aadhaar + OTP)">
+                  <option value="Electrician">Electrician</option>
+                  <option value="Plumber">Plumber</option>
+                  <option value="Carpenter">Carpenter</option>
+                  <option value="AC Technician">AC / Appliance Technician</option>
+                  <option value="Cleaner">Home &amp; Office Cleaner</option>
+                  <option value="Painter">Painter</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
 
           <!-- Block A: Qualified Profession Document Upload -->
           <div id="docVerifyBlock" style="display: none;">
@@ -178,9 +134,6 @@
           </div>
 
           <div class="auth-btn-row">
-            <button type="button" class="btn outline-btn" id="backToStep1Btn">
-              <i class="fa-solid fa-arrow-left"></i> Back
-            </button>
             <button type="submit" class="btn primary-glow-btn" style="flex: 1;">
               Send One-Time OTP <i class="fa-solid fa-paper-plane"></i>
             </button>
@@ -224,7 +177,7 @@
       <!-- LEFT SIDEBAR -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-          <a href="../HTML/index.html" class="logo">
+          <a href="index.html" class="logo">
             <span class="logo-icon">S</span>
             <span>ServSite</span>
           </a>
@@ -432,7 +385,7 @@
               data-price="₹299 onwards"
             >
               <div class="service-card-badge">Popular</div>
-              <img src="../images/electrician.jpeg" alt="Electrician" />
+              <img src="electrician.jpeg" alt="Electrician" />
               <h3>Electrician</h3>
               <p>Wiring, fan, inverter &amp; appliance repair</p>
               <div class="service-meta-row">
@@ -448,7 +401,7 @@
               data-category="repair"
               data-price="₹249 onwards"
             >
-              <img src="../images/plumber.jpeg" alt="Plumber" />
+              <img src="plumber.jpeg" alt="Plumber" />
               <h3>Plumber</h3>
               <p>Leaking pipes, taps, tank &amp; drainage</p>
               <div class="service-meta-row">
@@ -465,7 +418,7 @@
               data-price="₹499 consultation"
             >
               <div class="service-card-badge">Verified</div>
-              <img src="../images/doctor.jpeg" alt="Doctor" />
+              <img src="doctor.jpeg" alt="Doctor" />
               <h3>Doctor</h3>
               <p>Home visit &amp; online physician consults</p>
               <div class="service-meta-row">
@@ -481,7 +434,7 @@
               data-category="education"
               data-price="₹399/session"
             >
-              <img src="../images/teacher.jpeg" alt="Tutor" />
+              <img src="teacher.jpeg" alt="Tutor" />
               <h3>Tutor</h3>
               <p>Home &amp; online subject expert tuition</p>
               <div class="service-meta-row">
@@ -1165,7 +1118,9 @@
         </div>
       </div>
     </div>
-
-    <script src="../JavaScript/provider.js"></script>
+    <footer class="footer">
+      <p>© 2026 ServSite • Designed & Developed by Ram Kumar</p>
+    </footer>
+    <script src="provider.js"></script>
   </body>
 </html>

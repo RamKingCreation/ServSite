@@ -27,6 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let currentUser = JSON.parse(localStorage.getItem(STORAGE_USER_KEY)) || null;
+  if (currentUser && currentUser.profileImg && !currentUser.profileImg.startsWith("data:image/")) {
+    currentUser.profileImg = null;
+  }
 
   // Redirect to provider.html if logged-in user signed up as a provider
   const userRole = (currentUser?.role || currentUser?.userType || currentUser?.accountType || "").toLowerCase();
@@ -64,9 +67,14 @@ document.addEventListener("DOMContentLoaded", () => {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
+  // --- HELPER: ALLOW ONLY USER-UPLOADED PHOTO (NO DEFAULT IMAGE) ---
+  function isUploadedPhoto(val) {
+    return typeof val === "string" && val.startsWith("data:image/");
+  }
+
   // --- RENDER AVATARS (NO DEFAULT PHOTO UNTIL LOGIN + UPLOAD) ---
   function renderAvatars() {
-    const hasPhoto = Boolean(currentUser && currentUser.profileImg);
+    const hasPhoto = Boolean(currentUser && isUploadedPhoto(currentUser.profileImg));
     const initials = currentUser ? getInitials(currentUser.name) : "";
 
     const slots = [
@@ -104,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateProfileCompletion() {
     if (!currentUser) return;
     const checks = [
-      Boolean(currentUser.profileImg),
+      isUploadedPhoto(currentUser.profileImg),
       Boolean(currentUser.name && currentUser.name.trim()),
       Boolean(currentUser.email && currentUser.email.trim()),
       Boolean(currentUser.phone && currentUser.phone.trim().length === 10),
@@ -187,8 +195,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!currentUser) return;
     localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(currentUser));
     let users = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || [];
-    const matchEmail = previousEmail || currentUser.email;
-    const idx = users.findIndex((u) => u.email === matchEmail);
+    const matchEmail = (previousEmail || currentUser.email || "").toLowerCase();
+    const idx = users.findIndex((u) => (u.email || "").toLowerCase() === matchEmail);
     if (idx >= 0) {
       users[idx] = { ...users[idx], ...currentUser };
     } else {
@@ -197,90 +205,21 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
   }
 
-  // --- 1. AUTHENTICATION & LOGIN FLOW ---
-  const authOverlay = document.getElementById("authOverlay");
-  const loginStep1Form = document.getElementById("loginStep1Form");
-  const loginStep2Form = document.getElementById("loginStep2Form");
-  const authName = document.getElementById("authName");
-  const authEmail = document.getElementById("authEmail");
-  const authPhone = document.getElementById("authPhone");
-  const authOtp = document.getElementById("authOtp");
-  const displayPhone = document.getElementById("displayPhone");
-  const changePhone = document.getElementById("changePhone");
-
-  let pendingLoginData = null;
-
-  if (!currentUser && authOverlay) {
-    authOverlay.classList.add("active");
-  } else {
-    syncUserUI();
+  // --- 1. AUTH CHECK (REDIRECT TO SEPARATE login.html IF NOT LOGGED IN) ---
+  if (!currentUser) {
+    window.location.href = "login.html";
+    return;
   }
+  syncUserUI();
 
-  if (loginStep1Form) {
-    loginStep1Form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const phone = authPhone.value.trim();
-      if (!/^\d{10}$/.test(phone)) {
-        showToast("Please enter a valid 10-digit mobile number.", "error");
-        return;
-      }
-      pendingLoginData = {
-        name: authName.value.trim(),
-        email: authEmail.value.trim(),
-        phone,
-      };
-      displayPhone.innerText = `+91 ${phone}`;
-      loginStep1Form.style.display = "none";
-      loginStep2Form.style.display = "flex";
-      showToast("Demo OTP sent: 123456");
-    });
-  }
-
-  if (changePhone) {
-    changePhone.addEventListener("click", (e) => {
-      e.preventDefault();
-      loginStep2Form.style.display = "none";
-      loginStep1Form.style.display = "flex";
-    });
-  }
-
-  if (loginStep2Form) {
-    loginStep2Form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (authOtp.value.trim() !== "123456") {
-        showToast("Invalid OTP! Please enter 123456.", "error");
-        return;
-      }
-      const existingUsers = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || [];
-      const found = existingUsers.find((u) => u.email === pendingLoginData.email);
-      currentUser = found
-        ? { ...found, ...pendingLoginData }
-        : { ...pendingLoginData, profileImg: null };
-
-      persistCurrentUser();
-      authOverlay.classList.remove("active");
-      syncUserUI();
-      showToast(`Welcome, ${currentUser.name}!`);
-    });
-  }
-
-  // Logout Handler
+  // Logout Handler -> Redirect to separate login.html
   const logoutBtn = document.getElementById("logoutBtn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", (e) => {
       e.preventDefault();
       if (confirm("Are you sure you want to logout?")) {
         localStorage.removeItem(STORAGE_USER_KEY);
-        currentUser = null;
-        renderAvatars();
-        if (authOverlay) {
-          authOverlay.classList.add("active");
-          if (loginStep2Form) loginStep2Form.style.display = "none";
-          if (loginStep1Form) loginStep1Form.style.display = "flex";
-          if (loginStep1Form) loginStep1Form.reset();
-          if (loginStep2Form) loginStep2Form.reset();
-        }
-        showToast("Logged out successfully.");
+        window.location.href = "login.html";
       }
     });
   }

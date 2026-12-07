@@ -4,27 +4,59 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Account Recovery | ServSite</title>
-    <!-- RemixIcon / Boxicons alternative via clean inline SVGs so it works offline & fast -->
+    <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="forget.css" />
-    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="shortcut icon" href="TransparentLogo.png" type="image/x-icon" />
   </head>
 
   <body>
-    <!-- ServSite Navbar -->
-    <header class="navbar">
-      <a href="index.html" class="brand">
-        <div class="brand-badge">S</div>
-        <span class="brand-text">ServSite</span>
-      </a>
+    <!-- ServSite Navbar (Connected to style.css, same as login.html) -->
+    <header class="header">
+      <nav class="navbar">
+        <a href="../HTML/index.html" class="logo">
+          <span class="logo-icon">S</span>
+          <span>ServSite</span>
+        </a>
 
-      <nav class="nav-menu">
-        <a href="index.html">Home</a>
-        <a href="index.html">Services</a>
-        <a href="about.html">About</a>
-        <a href="Contact.html">Contact Us</a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="#">Contact Us</a></li>
+
+          <li class="mobile-login">
+            <a href="login.html" class="btn">Login</a>
+          </li>
+        </ul>
+
+        <div class="search-container" id="searchContainer">
+          <div class="mobile-search" id="mobileSearch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+
+          <div class="search-box" id="searchBox">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="What are you Looking for..."
+            />
+            <button id="searchBtn" style="display: none"></button>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+        </div>
+
+        <div class="hamburger" id="hamburger" aria-label="Toggle navigation menu" role="button" tabindex="0">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <a href="login.html" class="btn desktop-btn">Login</a>
       </nav>
-
-      <a href="login.html" class="btn-nav-login">Login</a>
     </header>
 
     <!-- Main Centered Glass/Modern Recovery Card -->

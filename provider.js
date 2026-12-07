@@ -28,6 +28,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let currentProvider = JSON.parse(localStorage.getItem(STORAGE_PROV_KEY)) || null;
+  if (currentProvider && currentProvider.profileImg && !currentProvider.profileImg.startsWith("data:image/")) {
+    currentProvider.profileImg = null;
+  }
 
   // Fallback: if login/signup saved provider in servsite_current_user
   if (!currentProvider) {
@@ -36,7 +39,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sharedUser && sharedRole === "provider") {
       const existingList = JSON.parse(localStorage.getItem(STORAGE_PROVS_KEY)) || [];
       const matched = existingList.find((p) => p.email === sharedUser.email);
-      currentProvider = matched ? { ...sharedUser, ...matched } : { ...sharedUser, verified: false };
+      currentProvider = matched
+        ? { ...sharedUser, ...matched, profileImg: isUploadedPhoto(matched.profileImg) ? matched.profileImg : null }
+        : { ...sharedUser, verified: false, profileImg: null };
     }
   }
   let appSettings = {
@@ -69,9 +74,14 @@ document.addEventListener("DOMContentLoaded", () => {
       : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
+  // --- HELPER: ALLOW ONLY USER-UPLOADED PHOTO (NO DEFAULT IMAGE) ---
+  function isUploadedPhoto(val) {
+    return typeof val === "string" && val.startsWith("data:image/");
+  }
+
   // --- AVATARS (NO DEFAULT PHOTO UNTIL LOGIN + UPLOAD) ---
   function renderAvatars() {
-    const hasPhoto = Boolean(currentProvider && currentProvider.profileImg);
+    const hasPhoto = Boolean(currentProvider && isUploadedPhoto(currentProvider.profileImg));
     const initials = currentProvider ? getInitials(currentProvider.name) : "";
 
     const slots = [
@@ -109,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!currentProvider) return;
     const checks = [
       Boolean(currentProvider.verified),
-      Boolean(currentProvider.profileImg),
+      isUploadedPhoto(currentProvider.profileImg),
       Boolean(currentProvider.name),
       Boolean(currentProvider.email),
       Boolean(currentProvider.phone && currentProvider.phone.length === 10),
@@ -192,19 +202,34 @@ document.addEventListener("DOMContentLoaded", () => {
   function persistProvider(previousEmail = null) {
     if (!currentProvider) return;
     localStorage.setItem(STORAGE_PROV_KEY, JSON.stringify(currentProvider));
+
+    const matchEmail = (previousEmail || currentProvider.email || "").toLowerCase();
+
     let providers = JSON.parse(localStorage.getItem(STORAGE_PROVS_KEY)) || [];
-    const matchEmail = previousEmail || currentProvider.email;
-    const idx = providers.findIndex((p) => p.email === matchEmail);
+    const idx = providers.findIndex((p) => (p.email || "").toLowerCase() === matchEmail);
     if (idx >= 0) providers[idx] = { ...providers[idx], ...currentProvider };
     else providers.push(currentProvider);
     localStorage.setItem(STORAGE_PROVS_KEY, JSON.stringify(providers));
+
+    let users = JSON.parse(localStorage.getItem("servsite_users")) || [];
+    const uIdx = users.findIndex((u) => (u.email || "").toLowerCase() === matchEmail);
+    if (uIdx >= 0) {
+      users[uIdx] = { ...users[uIdx], ...currentProvider, role: "provider" };
+      localStorage.setItem("servsite_users", JSON.stringify(users));
+    }
   }
 
-  // --- 1. LOGIN & ONE-TIME VERIFICATION FLOW ---
+  // --- 1. AUTH CHECK & ONE-TIME VERIFICATION FLOW ---
+  // If not logged in via login.html, redirect to login.html immediately
+  if (!currentProvider) {
+    window.location.href = "login.html";
+    return;
+  }
+
   const authOverlay = document.getElementById("authOverlay");
-  const provStep1Form = document.getElementById("provStep1Form");
   const provStep2Form = document.getElementById("provStep2Form");
   const provStep3Form = document.getElementById("provStep3Form");
+  const provVerifyProfession = document.getElementById("provVerifyProfession");
   const docVerifyBlock = document.getElementById("docVerifyBlock");
   const aadhaarVerifyBlock = document.getElementById("aadhaarVerifyBlock");
 
@@ -226,20 +251,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (!currentProvider || !currentProvider.verified) {
-    authOverlay?.classList.add("active");
-    setAuthStep(1);
-    if (currentProvider) {
-      if (document.getElementById("provAuthName")) document.getElementById("provAuthName").value = currentProvider.name || "";
-      if (document.getElementById("provAuthEmail")) document.getElementById("provAuthEmail").value = currentProvider.email || "";
-      if (document.getElementById("provAuthPhone")) document.getElementById("provAuthPhone").value = currentProvider.phone || "";
-      if (document.getElementById("provAuthProfession") && currentProvider.profession) {
-        document.getElementById("provAuthProfession").value = currentProvider.profession;
-      }
+  function updateVerificationBlock(profession) {
+    if (!profession) {
+      docVerifyBlock.style.display = "none";
+      aadhaarVerifyBlock.style.display = "none";
+      document.getElementById("verifyHeading").innerText = "One-Time Verification";
+      document.getElementById("verifySubheading").innerText =
+        "Apna profession select karein aur verification complete karein.";
+      return;
     }
+    const isQualified = QUALIFIED_PROFESSIONS.includes(profession);
+    if (isQualified) {
+      docVerifyBlock.style.display = "block";
+      aadhaarVerifyBlock.style.display = "none";
+      document.getElementById("verifyHeading").innerText = `${profession} Document Verification`;
+      document.getElementById("verifySubheading").innerText =
+        "Padhai/Qualification wale profession ke liye Degree ya Certificate upload karein.";
+    } else {
+      docVerifyBlock.style.display = "none";
+      aadhaarVerifyBlock.style.display = "block";
+      document.getElementById("verifyHeading").innerText = "Aadhaar Verification";
+      document.getElementById("verifySubheading").innerText =
+        "Local service providers ke liye Aadhaar number aur one-time OTP verification.";
+    }
+  }
+
+  if (!currentProvider.verified) {
+    authOverlay?.classList.add("active");
+    provStep2Form.style.display = "flex";
+    provStep3Form.style.display = "none";
+    setAuthStep(1);
+    const initialProf = currentProvider.profession || "";
+    if (provVerifyProfession) provVerifyProfession.value = initialProf;
+    updateVerificationBlock(initialProf);
   } else {
     syncProviderUI();
   }
+
+  provVerifyProfession?.addEventListener("change", () => {
+    updateVerificationBlock(provVerifyProfession.value);
+  });
 
   // File upload handlers in verification
   docUploadBox?.addEventListener("click", () => provDocInput.click());
@@ -255,75 +306,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  provStep1Form?.addEventListener("submit", (e) => {
+  provStep2Form?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const phone = document.getElementById("provAuthPhone").value.trim();
-    const email = document.getElementById("provAuthEmail").value.trim();
-    const name = document.getElementById("provAuthName").value.trim();
-    const profession = document.getElementById("provAuthProfession").value;
-
-    if (!/^\d{10}$/.test(phone)) {
-      showToast("Please enter a valid 10-digit mobile number.", "error");
-      return;
-    }
+    const profession = provVerifyProfession ? provVerifyProfession.value : currentProvider.profession;
     if (!profession) {
       showToast("Please select your profession.", "error");
       return;
     }
 
-    // Check if already verified previously
-    const existingList = JSON.parse(localStorage.getItem(STORAGE_PROVS_KEY)) || [];
-    const existing = existingList.find((p) => p.email === email && p.verified);
-    if (existing) {
-      currentProvider = { ...existing, name, phone, profession };
-      persistProvider();
-      authOverlay.classList.remove("active");
-      syncProviderUI();
-      showToast("Welcome back! Already verified.");
-      return;
-    }
-
     const isQualified = QUALIFIED_PROFESSIONS.includes(profession);
     pendingProvider = {
-      name,
-      email,
-      phone,
+      ...currentProvider,
       profession,
       verificationType: isQualified ? "document" : "aadhaar",
-      profileImg: null,
-      verified: false,
+      profileImg: isUploadedPhoto(currentProvider.profileImg) ? currentProvider.profileImg : null,
     };
 
-    provStep1Form.style.display = "none";
-    provStep2Form.style.display = "flex";
-    setAuthStep(2);
-
     if (isQualified) {
-      docVerifyBlock.style.display = "block";
-      aadhaarVerifyBlock.style.display = "none";
-      document.getElementById("verifyHeading").innerText = `${profession} Document Verification`;
-      document.getElementById("verifySubheading").innerText =
-        "Padhai/Qualification wale profession ke liye Degree ya Certificate upload karein.";
-    } else {
-      docVerifyBlock.style.display = "none";
-      aadhaarVerifyBlock.style.display = "block";
-      document.getElementById("verifyHeading").innerText = "Aadhaar Verification";
-      document.getElementById("verifySubheading").innerText =
-        "Local service providers ke liye Aadhaar number aur one-time OTP verification.";
-    }
-  });
-
-  document.getElementById("backToStep1Btn")?.addEventListener("click", () => {
-    provStep2Form.style.display = "none";
-    provStep1Form.style.display = "flex";
-    setAuthStep(1);
-  });
-
-  provStep2Form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!pendingProvider) return;
-
-    if (pendingProvider.verificationType === "document") {
       const regNum = document.getElementById("provRegNumber").value.trim();
       if (!regNum) {
         showToast("Please enter your License / Degree ID.", "error");
@@ -347,17 +346,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    document.getElementById("provDisplayPhone").innerText = `+91 ${pendingProvider.phone}`;
+    document.getElementById("provDisplayPhone").innerText = pendingProvider.phone
+      ? `+91 ${pendingProvider.phone}`
+      : pendingProvider.email || "Registered Contact";
     provStep2Form.style.display = "none";
     provStep3Form.style.display = "flex";
-    setAuthStep(3);
+    setAuthStep(2);
     showToast("One-Time Verification OTP sent: 123456");
   });
 
   document.getElementById("backToStep2Btn")?.addEventListener("click", () => {
     provStep3Form.style.display = "none";
     provStep2Form.style.display = "flex";
-    setAuthStep(2);
+    setAuthStep(1);
   });
 
   provStep3Form?.addEventListener("submit", (e) => {
@@ -377,20 +378,13 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("Verification complete! Welcome to your Provider Dashboard.");
   });
 
-  // Logout
+  // Logout -> Redirect to separate login.html
   document.getElementById("logoutBtn")?.addEventListener("click", (e) => {
     e.preventDefault();
     if (confirm("Are you sure you want to logout?")) {
       localStorage.removeItem(STORAGE_PROV_KEY);
-      currentProvider = null;
-      renderAvatars();
-      provStep3Form.style.display = "none";
-      provStep2Form.style.display = "none";
-      provStep1Form.style.display = "flex";
-      provStep1Form.reset();
-      setAuthStep(1);
-      authOverlay.classList.add("active");
-      showToast("Logged out.");
+      localStorage.removeItem("servsite_current_user");
+      window.location.href = "login.html";
     }
   });
 

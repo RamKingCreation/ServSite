@@ -1,0 +1,693 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background-image: linear-gradient(rgba(10, 14, 30, 0.52), rgba(10, 14, 30, 0.62)), url(../images/bkg.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+  padding: 84px 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-page-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background-color: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 22px 55px rgba(12, 10, 38, 0.42);
+  position: relative;
+  overflow: hidden;
+  width: 840px;
+  max-width: 100%;
+  min-height: 515px;
+  margin: 0 auto;
+}
+
+/* Mobile header hidden on desktop */
+.mobile-auth-header {
+  display: none;
+}
+
+.container h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2235;
+  margin-bottom: 2px;
+}
+
+.container p {
+  font-size: 13.5px;
+  line-height: 20px;
+  letter-spacing: 0.3px;
+  margin: 16px 0;
+}
+
+.container span {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+/* Attractive Forgot Password Link */
+.forgot-row {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin: 4px 0 2px;
+}
+
+.container a.forgot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #512da8;
+  background: rgba(81, 45, 168, 0.08);
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.container a.forgot-link:hover {
+  background: rgba(81, 45, 168, 0.16);
+  color: #3b1d85;
+  transform: translateY(-1px);
+}
+
+.container button {
+  background: linear-gradient(135deg, #5c6bc0, #512da8);
+  color: #fff;
+  font-size: 12px;
+  padding: 11px 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(81, 45, 168, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.container button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(81, 45, 168, 0.38);
+  filter: brightness(1.05);
+}
+
+.container button.hidden {
+  background: transparent;
+  border-color: #fff;
+  box-shadow: none;
+}
+
+.container button.hidden:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.container form {
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px 36px;
+  height: 100%;
+}
+
+.container input,
+.role-selection-wrapper select {
+  background-color: #f3f4f8;
+  border: 1.5px solid transparent;
+  margin: 4px 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  border-radius: 12px;
+  width: 100%;
+  color: #1f2235;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.container input:focus,
+.role-selection-wrapper select:focus {
+  background-color: #fff;
+  border-color: #512da8;
+  box-shadow: 0 0 0 3px rgba(81, 45, 168, 0.12);
+}
+
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+
+.sign-in {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+}
+
+.container.active .sign-in {
+  transform: translateX(100%);
+}
+
+.sign-up {
+  left: 0;
+  width: 50%;
+  z-index: 1;
+  opacity: 0;
+}
+
+.container.active .sign-up {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  animation: move 0.6s;
+}
+
+@keyframes move {
+  0%, 49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+  50%, 100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
+
+.social-icons {
+  margin: 10px 0;
+  display: flex;
+  gap: 8px;
+}
+
+.social-icons a {
+  border: 1px solid #e2e4ec;
+  color: #374151;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.social-icons a:hover {
+  border-color: #512da8;
+  color: #512da8;
+  background: rgba(81, 45, 168, 0.08);
+  transform: translateY(-2px);
+}
+
+.toggle-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 130px 0 0 95px;
+  transition: all 0.6s ease-in-out;
+  z-index: 1000;
+}
+
+.container.active .toggle-container {
+  transform: translateX(-100%);
+  border-radius: 0 130px 95px 0;
+}
+
+.toggle {
+  background: linear-gradient(135deg, #5c6bc0, #512da8);
+  color: #fff;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: all 0.6s ease-in-out;
+}
+
+.container.active .toggle {
+  transform: translateX(50%);
+}
+
+.toggel-panel {
+  position: absolute;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 32px;
+  text-align: center;
+  top: 0;
+  transform: translateX(0);
+  transition: all 0.6s ease-in-out;
+  height: 100%;
+}
+
+.toggel-panel h1 {
+  color: #fff;
+  font-size: 26px;
+}
+
+.toggel-panel p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.toggle-left {
+  transform: translateX(-200%);
+}
+
+.container.active .toggle-left {
+  transform: translateX(0);
+}
+
+.toggle-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+.container.active .toggle-right {
+  transform: translateX(200%);
+}
+
+/* Password Box */
+.password-box {
+  position: relative;
+  width: 100%;
+}
+
+.password-box input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.password-box i {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6b7280;
+  font-size: 13.5px;
+}
+
+.password-box i:hover {
+  color: #512da8;
+}
+
+/* Role & Password Strength */
+.role-selection-wrapper {
+  width: 100%;
+}
+
+.role-selection-wrapper select {
+  cursor: pointer;
+  color: #374151;
+}
+
+.password-hint {
+  font-size: 10.5px;
+  color: #6b7280;
+  align-self: flex-start;
+  margin-left: 4px;
+  margin-top: 2px;
+}
+
+.strength-container {
+  width: 100%;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.strength-bar {
+  height: 5px;
+  width: 0%;
+  background-color: #ddd;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.strength-text {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mobile-switch-btn {
+  display: none;
+}
+
+/* SOCIAL LOGIN MODAL */
+.social-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 28, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 4000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.social-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.social-modal-card {
+  position: relative;
+  background: #fff;
+  border-radius: 22px;
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+  transform: scale(0.95);
+  transition: transform 0.25s ease;
+}
+
+.social-modal-overlay.active .social-modal-card {
+  transform: scale(1);
+}
+
+.social-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f4f8;
+  color: #374151;
+  cursor: pointer;
+}
+
+.social-modal-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #5c6bc0, #512da8);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 20px rgba(81, 45, 168, 0.28);
+}
+
+.social-modal-card h2 {
+  font-size: 20px;
+  color: #1f2235;
+  margin-bottom: 4px;
+}
+
+.social-modal-sub {
+  font-size: 12.5px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+.social-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.social-modal-form input,
+.social-modal-form select {
+  background: #f3f4f8;
+  border: 1.5px solid transparent;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: #1f2235;
+  outline: none;
+}
+
+.social-modal-form input:focus,
+.social-modal-form select:focus {
+  background: #fff;
+  border-color: #512da8;
+}
+
+.social-submit-btn {
+  background: linear-gradient(135deg, #5c6bc0, #512da8);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+/* ==============================
+   TABLET & MOBILE RESPONSIVE
+==============================*/
+@media screen and (max-width: 900px) {
+  .container {
+    width: 96%;
+  }
+  .container form {
+    padding: 20px 24px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  body {
+    padding: 82px 14px 24px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Ensure mobile navbar menu opens smoothly when hamburger is clicked */
+  .navbar .nav-links.active {
+    display: flex !important;
+    right: 0 !important;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 410px;
+    min-height: auto;
+    height: auto;
+    border-radius: 24px;
+    padding: 20px 18px 22px;
+    box-shadow: 0 18px 44px rgba(12, 10, 38, 0.45);
+  }
+
+  .toggle-container {
+    display: none !important;
+  }
+
+  /* Modern Mobile Header + Unique Icon + Pill Switcher */
+  .mobile-auth-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .mobile-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(92, 107, 192, 0.1), rgba(81, 45, 168, 0.12));
+    border: 1px solid rgba(81, 45, 168, 0.16);
+    padding: 6px 14px 6px 8px;
+    border-radius: 30px;
+  }
+
+  .mobile-brand-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5c6bc0, #512da8);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(81, 45, 168, 0.32);
+  }
+
+  .mobile-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .mobile-brand-text strong {
+    font-size: 13px;
+    color: #1f2235;
+  }
+
+  .mobile-brand-text small {
+    font-size: 10.5px;
+    color: #512da8;
+    font-weight: 500;
+  }
+
+  .mobile-tab-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    background: #f1f2f7;
+    padding: 4px;
+    border-radius: 14px;
+    gap: 4px;
+  }
+
+  .mobile-tab-btn {
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: #555a6e !important;
+    box-shadow: none !important;
+    font-size: 12.5px !important;
+    font-weight: 600;
+    text-transform: none !important;
+    letter-spacing: 0.2px !important;
+    transform: none !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .mobile-tab-btn.active {
+    background: linear-gradient(135deg, #5c6bc0, #512da8) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(81, 45, 168, 0.28) !important;
+  }
+
+  /* Smooth switch animation on mobile */
+  .form-container {
+    position: relative;
+    width: 100% !important;
+    height: auto;
+    transform: none !important;
+  }
+
+  .sign-in {
+    display: block;
+    opacity: 1;
+    animation: mobileFadeSlide 0.32s ease;
+  }
+
+  .sign-up {
+    display: none;
+    opacity: 1;
+  }
+
+  .container.active .sign-in {
+    display: none;
+  }
+
+  .container.active .sign-up {
+    display: block;
+    animation: mobileFadeSlide 0.32s ease !important;
+  }
+
+  @keyframes mobileFadeSlide {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .container form {
+    padding: 4px 6px;
+    height: auto;
+  }
+
+  .container h1 {
+    font-size: 21px;
+  }
+
+  .container input,
+  .role-selection-wrapper select {
+    font-size: 14px;
+    padding: 11px 14px;
+    margin: 6px 0;
+  }
+
+  .container form button[type="submit"] {
+    width: 100%;
+    padding: 12px 20px;
+    margin-top: 12px;
+  }
+
+  /* Modern bottom switch pill */
+  .mobile-switch-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f5f6fa;
+    border: 1px solid #e6e8f0;
+    font-size: 12.5px;
+    color: #555a6e;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-switch-btn:hover {
+    background: rgba(81, 45, 168, 0.08);
+    border-color: rgba(81, 45, 168, 0.25);
+  }
+
+  .mobile-switch-btn strong {
+    color: #512da8;
+    font-weight: 700;
+  }
+}

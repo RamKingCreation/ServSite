@@ -231,7 +231,12 @@ const socialAuthForm = document.getElementById("socialAuthForm");
 const socialRoleSelect = document.getElementById("socialRole");
 const socialProviderType = document.getElementById("socialProviderType");
 
+// Paste your Google Cloud OAuth Client ID here to open real device Gmail picker
+const GOOGLE_CLIENT_ID =
+  "333590279578-bagfpmaire8kaip1sfe2t3v1t7phiou8.apps.googleusercontent.com";
+
 let activeSocialProvider = "Google";
+const savedAccountsList = document.getElementById("savedAccountsList");
 
 const PROVIDER_ICONS = {
   Google: "fa-brands fa-google",
@@ -239,14 +244,120 @@ const PROVIDER_ICONS = {
   LinkedIn: "fa-brands fa-linkedin-in",
 };
 
+function decodeJwtPayload(token) {
+  try {
+    const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(decodeURIComponent(escape(atob(base64))));
+  } catch {
+    return null;
+  }
+}
+
+function loginOrRegisterSocialUser({ name, email, role, profession, provider }) {
+  const cleanEmail = email.trim().toLowerCase();
+  let users = JSON.parse(localStorage.getItem("servsite_users")) || [];
+  let user = users.find((u) => (u.email || "").toLowerCase() === cleanEmail);
+
+  if (!user) {
+    user = {
+      name: name.trim(),
+      email: cleanEmail,
+      phone: "",
+      password: "",
+      authProvider: provider,
+      role,
+      profession: role === "provider" ? profession : "",
+      profileImg: null,
+    };
+    users.push(user);
+    localStorage.setItem("servsite_users", JSON.stringify(users));
+  }
+
+  localStorage.setItem("servsite_current_user", JSON.stringify(user));
+  socialModalOverlay?.classList.remove("active");
+
+  if ((user.role || "").toLowerCase() === "provider") {
+    window.location.href = "provider.html";
+  } else {
+    window.location.href = "customer.html";
+  }
+}
+
+function renderSavedAccountsPicker() {
+  if (!savedAccountsList) return;
+  const users = JSON.parse(localStorage.getItem("servsite_users")) || [];
+  if (users.length === 0) {
+    savedAccountsList.innerHTML = "";
+    return;
+  }
+
+  savedAccountsList.innerHTML = users
+    .map(
+      (u, idx) => `
+      <button type="button" class="saved-account-item" data-idx="${idx}">
+        <span class="saved-account-avatar">${(u.name || u.email || "U").charAt(0).toUpperCase()}</span>
+        <span class="saved-account-meta">
+          <strong>${u.name || "ServSite User"}</strong>
+          <small>${u.email} • ${(u.role || "seeker").toUpperCase()}</small>
+        </span>
+      </button>`
+    )
+    .join("");
+
+  savedAccountsList.querySelectorAll(".saved-account-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      const user = users[parseInt(item.getAttribute("data-idx"), 10)];
+      if (!user) return;
+      loginOrRegisterSocialUser({
+        name: user.name,
+        email: user.email,
+        role: user.role || "seeker",
+        profession: user.profession || "",
+        provider: activeSocialProvider,
+      });
+    });
+  });
+}
+
 document.querySelectorAll(".social-login-btn").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     e.preventDefault();
     activeSocialProvider = btn.getAttribute("data-provider") || "Google";
+
+    if (
+      activeSocialProvider === "Google" &&
+      GOOGLE_CLIENT_ID &&
+      window.google?.accounts?.id
+    ) {
+      window.google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: (response) => {
+          const payload = decodeJwtPayload(response.credential);
+          if (payload?.email) {
+            const users = JSON.parse(localStorage.getItem("servsite_users")) || [];
+            const existing = users.find((u) => (u.email || "").toLowerCase() === payload.email.toLowerCase());
+            if (existing) {
+              loginOrRegisterSocialUser({ ...existing, provider: "Google" });
+            } else {
+              document.getElementById("socialName").value = payload.name || "";
+              document.getElementById("socialEmail").value = payload.email || "";
+              if (socialModalTitle) socialModalTitle.innerText = "Select Role for Google Account";
+              if (socialModalBadge) socialModalBadge.innerHTML = `<i class="fa-brands fa-google"></i>`;
+              renderSavedAccountsPicker();
+              socialModalOverlay?.classList.add("active");
+            }
+          }
+        },
+      });
+      window.google.accounts.id.prompt();
+      return;
+    }
+
     if (socialModalTitle) socialModalTitle.innerText = `Continue with ${activeSocialProvider}`;
     if (socialModalBadge) {
       socialModalBadge.innerHTML = `<i class="${PROVIDER_ICONS[activeSocialProvider] || "fa-brands fa-google"}"></i>`;
     }
+    renderSavedAccountsPicker();
     socialModalOverlay?.classList.add("active");
   });
 });

@@ -232,8 +232,8 @@ const socialRoleSelect = document.getElementById("socialRole");
 const socialProviderType = document.getElementById("socialProviderType");
 
 // Paste your Google Cloud OAuth Client ID here to open real device Gmail picker
-const GOOGLE_CLIENT_ID =
-  "333590279578-bagfpmaire8kaip1sfe2t3v1t7phiou8.apps.googleusercontent.com";
+// 333590279578 - bagfpmaire8kaip1sfe2t3v1t7phiou8.apps.googleusercontent.com;
+const GOOGLE_CLIENT_ID = "";
 
 let activeSocialProvider = "Google";
 const savedAccountsList = document.getElementById("savedAccountsList");

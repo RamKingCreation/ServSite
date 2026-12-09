@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="login.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
@@ -24,7 +25,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="Contact.html">Contact Us</a></li>
+          <li><a href="#">Contact Us</a></li>
 
           <li class="mobile-login">
             <a href="login.html" class="btn">Login</a>
@@ -118,6 +119,9 @@
                   <option value="Electrician">Electrician</option>
                   <option value="Tutor">Tutor</option>
                   <option value="Cleaner">Cleaner</option>
+                  <option value="Mechanic">Mechanic</option>
+                  <option value="Automobile">Automobile</option>
+                  <option value="Make-up Artist">Make-up Artist</option>
                   <option value="Engineer">Engineer</option>
                   <option value="Carpenter">Carpenter</option>
                   <option value="AC Technician">AC Technician</option>
@@ -186,7 +190,7 @@
             </div>
 
             <div class="forgot-row">
-              <a href="forget.html" class="forgot-link">
+              <a href="forget.html" target="_blank" class="forgot-link">
                 <i class="fa-solid fa-key"></i> Forgot Password?
               </a>
             </div>
@@ -223,7 +227,10 @@
           <i class="fa-brands fa-google"></i>
         </div>
         <h2 id="socialModalTitle">Continue with Google</h2>
-        <p class="social-modal-sub">Enter your account details to continue without a password</p>
+        <p class="social-modal-sub" id="socialModalSub">Choose an account or enter details to continue</p>
+
+        <!-- 1-Tap Saved Account Chooser (like Google Account Picker) -->
+        <div id="savedAccountsList" class="saved-accounts-list"></div>
 
         <form id="socialAuthForm" class="social-modal-form">
           <input type="text" id="socialName" placeholder="Full Name" required />

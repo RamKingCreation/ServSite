@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - ServSite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="TransparentLogo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="contact.css">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("servsite-theme") || "system";
+        var isLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var resolved = mode === "dark" || mode === "light" ? mode : (isLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ===== UNIFIED NAVBAR ===== -->
+<header class="header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">S</span>
+      <span>ServSite</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="Contact.html" class="active-link">Contact</a></li>
+      <li class="mobile-login"><a href="login.html" class="btn">Login / Sign Up</a></li>
+    </ul>
+
+    <div class="search-container" id="searchContainer">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search services..." aria-label="Search services">
+      <button type="button" class="mobile-search" id="mobileSearch" aria-label="Toggle search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+        <div class="theme-switcher" data-theme-switcher>
+      <button type="button" class="theme-trigger" aria-label="Change theme" aria-expanded="false" title="Theme">
+        <i class="theme-trigger-icon fa-solid fa-desktop"></i>
+      </button>
+      <div class="theme-menu" role="menu" aria-label="Theme options">
+        <button type="button" class="theme-option" data-set-theme="system" role="menuitem">
+          <i class="fa-solid fa-desktop"></i><span>Device Default</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="dark" role="menuitem">
+          <i class="fa-solid fa-moon"></i><span>Dark</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="light" role="menuitem">
+          <i class="fa-solid fa-sun"></i><span>Light</span>
+        </button>
+      </div>
+    </div>
+
+    <a href="login.html" class="btn desktop-btn">Login / Sign Up</a>
+
+    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+<main class="contact-page">
+  <section class="contact-hero">
+    <span class="contact-badge"><i class="fa-solid fa-headset"></i> Fast &amp; Reliable Support</span>
+    <h1>Get in Touch with ServSite</h1>
+    <p>Need help booking a verified local professional or have a question about our services? Send us a message and our team will respond quickly.</p>
+  </section>
+
+  <section class="contact-grid">
+    <div class="contact-info-card">
+      <h2>Contact Details</h2>
+      <p>Reach us directly via phone, email, or WhatsApp for quick assistance.</p>
+
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h3>Phone / WhatsApp</h3>
+            <a href="tel:+917070577569">+91 70705 77569</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <h3>Email</h3>
+            <a href="mailto:servsite04@gmail.com">servsite04@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h3>Location</h3>
+            <span>Muzaffarpur, Bihar, India</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <h3>Support Hours</h3>
+            <span>Mon &ndash; Sun, 8:00 AM &ndash; 9:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <a id="waBtn" class="wa-btn" href="https://wa.me/917070577569" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-form-card">
+      <h2>Send an Enquiry</h2>
+      <p>Fill out the form below and we will connect you straight through WhatsApp.</p>
+
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+          </div>
+          <div class="field">
+            <label for="mobile">Mobile Number *</label>
+            <input type="tel" id="mobile" placeholder="10-digit mobile number" maxlength="10" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email (Optional)</label>
+            <input type="email" id="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="service">Service Type</label>
+            <select id="service">
+              <option value="Electrician">Electrician</option>
+              <option value="Plumber">Plumber</option>
+              <option value="Carpenter">Carpenter</option>
+              <option value="Home Cleaner">Home Cleaner</option>
+              <option value="Mechanic">Mechanic</option>
+              <option value="Automobile">Automobile</option>
+              <option value="Tutor">Tutor</option>
+              <option value="Doctor">Doctor</option>
+              <option value="Engineer">Engineer</option>
+              <option value="Beautician / Make-up Artist">Beautician / Make-up Artist</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Message *</label>
+          <textarea id="message" placeholder="Briefly describe your requirement..." required></textarea>
+        </div>
+
+        <button type="submit" class="contact-submit">
+          <i class="fa-brands fa-whatsapp"></i> Send Enquiry on WhatsApp
+        </button>
+
+        <div id="formMsg" class="form-msg" role="alert"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ===== UNIFIED PROFESSIONAL FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">S</span>
+        <span>ServSite</span>
+      </a>
+      <p>Connecting you with verified local professionals for reliable home, personal, and technical services across Bihar and India.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Popular Services</h4>
+      <ul>
+        <li><a href="services.html">Electrician</a></li>
+        <li><a href="services.html">Plumber</a></li>
+        <li><a href="services.html">Carpenter</a></li>
+        <li><a href="services.html">Home Cleaner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact &amp; Legal</h4>
+      <ul>
+        <li><a href="mailto:servsite04@gmail.com">servsite04@gmail.com</a></li>
+        <li><a href="https://wa.me/917070577569" target="_blank" rel="noopener noreferrer">+91 70705 77569</a></li>
+        <li><a href="legal.html">Privacy &amp; Terms</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 ServSite. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="legal.html">Privacy Policy</a>
+      <a href="legal.html#terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="contact.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

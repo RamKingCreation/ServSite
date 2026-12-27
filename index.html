@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ServSite | Service and WebSite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- show the image/logo in browser tab  -->
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="TransparentLogo.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("servsite-theme") || "system";
+        var isLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var resolved = mode === "dark" || mode === "light" ? mode : (isLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+  <body>
+    <!-- ===== UNIFIED NAVBAR ===== -->
+<header class="header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">S</span>
+      <span>ServSite</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active-link">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li class="mobile-login"><a href="login.html" class="btn">Login / Sign Up</a></li>
+    </ul>
+
+    <div class="search-container" id="searchContainer">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search services..." aria-label="Search services">
+      <button type="button" class="mobile-search" id="mobileSearch" aria-label="Toggle search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+        <div class="theme-switcher" data-theme-switcher>
+      <button type="button" class="theme-trigger" aria-label="Change theme" aria-expanded="false" title="Theme">
+        <i class="theme-trigger-icon fa-solid fa-desktop"></i>
+      </button>
+      <div class="theme-menu" role="menu" aria-label="Theme options">
+        <button type="button" class="theme-option" data-set-theme="system" role="menuitem">
+          <i class="fa-solid fa-desktop"></i><span>Device Default</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="dark" role="menuitem">
+          <i class="fa-solid fa-moon"></i><span>Dark</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="light" role="menuitem">
+          <i class="fa-solid fa-sun"></i><span>Light</span>
+        </button>
+      </div>
+    </div>
+
+    <a href="login.html" class="btn desktop-btn">Login / Sign Up</a>
+
+    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Find Trusted Services Near You</h1>
+        <p>Doctors • Plumbers • Electricians • Tutors • Mechanics</p>
+        <a href="services.html" class="btn">Explore Services</a>
+
+        <div class="search-status" id="searchStatus">Showing all services</div>
+        <div class="service-list" id="serviceList"></div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <h2>Our Services</h2>
+      <div class="service-grid">
+        <div class="service-card" data-service="doctor">
+          <img src="doctor.jpeg" alt="Doctor" />
+          <h3>Doctor</h3>
+          <p>Consult verified doctors</p>
+        </div>
+        <div class="service-card" data-service="plumber">
+          <img src="plumber.jpeg" alt="Plumber"  onerror="this.style.display='none';if(!this.nextElementSibling||!this.nextElementSibling.classList.contains('service-img-fallback')){const d=document.createElement('div');d.className='service-img-fallback';d.innerHTML='<i class=\'fa-solid fa-faucet-drip\'></i><span>Plumber</span>';this.parentNode.insertBefore(d,this.nextSibling);}" />
+          <h3>Plumber</h3>
+          <p>Fix pipes & leaks</p>
+        </div>
+        <div class="service-card" data-service="electrician">
+          <img src="electrician.jpeg" alt="Electrician" />
+          <h3>Electrician</h3>
+          <p>Electrical repairs</p>
+        </div>
+        <div class="service-card" data-service="tutor">
+          <img src="teacher.jpeg" alt="Tutor"  onerror="this.style.display='none';if(!this.nextElementSibling||!this.nextElementSibling.classList.contains('service-img-fallback')){const d=document.createElement('div');d.className='service-img-fallback';d.innerHTML='<i class=\'fa-solid fa-chalkboard-user\'></i><span>Tutor</span>';this.parentNode.insertBefore(d,this.nextSibling);}" />
+          <h3>Tutor</h3>
+          <p>Home & online tuition</p>
+        </div>
+        <div class="service-card" data-service="cleaner">
+          <img src="homecleaner.jpg" alt="Cleaner"  onerror="this.style.display='none';if(!this.nextElementSibling||!this.nextElementSibling.classList.contains('service-img-fallback')){const d=document.createElement('div');d.className='service-img-fallback';d.innerHTML='<i class=\'fa-solid fa-broom\'></i><span>Home Cleaner</span>';this.parentNode.insertBefore(d,this.nextSibling);}" />
+          <h3>Cleaner</h3>
+          <p>Home cleaning services</p>
+        </div>
+        <div class="service-card" data-service="machanic">
+          <img src="machanic.jpeg" alt="Mechanic" />
+          <h3>Mechanic</h3>
+          <p>Vehicle repair services</p>
+        </div>
+        <div class="service-card" data-service="automobile">
+          <img src="automobile.jpeg" alt="Automobile" />
+          <h3>Automobiles</h3>
+          <p>Book Vehicle for Ride/Trip/Travel</p>
+        </div>
+        <div class="service-card" data-service="beautypalour">
+          <img src="beautician.jpeg" alt="beautician" />
+          <h3>Make-up Artist</h3>
+          <p>Wedding & party Make-up artist</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <h2>How It Works</h2>
+      <div class="work-container">
+        <div class="work-card">
+          <div class="work-icon">🔍</div>
+          <h3>Search Service</h3>
+          <p>Find trusted professionals near your location easily.</p>
+        </div>
+        <div class="work-card">
+          <div class="work-icon">📅</div>
+          <h3>Book Instantly</h3>
+          <p>Choose your preferred service and book quickly.</p>
+        </div>
+        <div class="work-card">
+          <div class="work-icon">⭐</div>
+          <h3>Get Quality Work</h3>
+          <p>Enjoy fast, secure and trusted professional service.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-choose">
+      <div class="choose-content">
+        <div class="choose-text">
+          <h2>Why Choose ServSite?</h2>
+          <p>
+            We provide fast, secure and trusted local services to help users
+            connect with verified professionals easily.
+          </p>
+          <div class="choose-features">
+            <div class="feature-item">✅ Verified Service Providers</div>
+            <div class="feature-item">⚡ Fast & Easy Booking</div>
+            <div class="feature-item">🛡 Secure & Trusted Platform</div>
+            <div class="feature-item">📞 24/7 Customer Support</div>
+          </div>
+        </div>
+        <div class="choose-image">
+          <div class="image-box"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="stats-container">
+        <div class="stat-card">
+          <h2 class="counter" data-target="500">0</h2>
+          <p>Happy Users</p>
+        </div>
+        <div class="stat-card">
+          <h2 class="counter" data-target="120">0</h2>
+          <p>Service Providers</p>
+        </div>
+        <div class="stat-card">
+          <h2 class="counter" data-target="50">0</h2>
+          <p>Available Services</p>
+        </div>
+        <div class="stat-card">
+          <h2 class="counter" data-target="24">0</h2>
+          <p>24/7 Support</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIFIED PROFESSIONAL FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">S</span>
+        <span>ServSite</span>
+      </a>
+      <p>Connecting you with verified local professionals for reliable home, personal, and technical services across Bihar and India.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Popular Services</h4>
+      <ul>
+        <li><a href="services.html">Electrician</a></li>
+        <li><a href="services.html">Plumber</a></li>
+        <li><a href="services.html">Carpenter</a></li>
+        <li><a href="services.html">Home Cleaner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact &amp; Legal</h4>
+      <ul>
+        <li><a href="mailto:servsite04@gmail.com">servsite04@gmail.com</a></li>
+        <li><a href="https://wa.me/917070577569" target="_blank" rel="noopener noreferrer">+91 70705 77569</a></li>
+        <li><a href="legal.html">Privacy &amp; Terms</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 ServSite. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="legal.html">Privacy Policy</a>
+      <a href="legal.html#terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+    <div class="booking-modal" id="bookingModal">
+      <div class="booking-box">
+        <span class="close-modal" id="closeModal">✖</span>
+        <h2 id="bookingTitle">Book Service</h2>
+        <form id="bookingForm">
+          <div class="input-group">
+            <input type="text" id="bookingName" placeholder=" " required />
+            <label for="bookingName">Enter Your Name</label>
+          </div>
+          <div class="input-group">
+            <input
+              type="tel"
+              id="bookingPhone"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              placeholder=" "
+              required
+            />
+            <label for="bookingPhone">Enter Mobile Number</label>
+          </div>
+          <div class="location-group">
+            <div class="input-group" style="flex: 1; margin-bottom: 0">
+              <input type="text" id="userLocation" placeholder=" " required />
+              <label for="userLocation">Your Location</label>
+            </div>
+            <button
+              type="button"
+              id="gpsBtn"
+              class="gps-btn"
+              title="Use Current Location"
+            >
+              <i class="fa-solid fa-location-dot"></i>
+            </button>
+          </div>
+          <div class="input-group">
+            <textarea
+              id="problemDesc"
+              rows="3"
+              placeholder=" "
+              required
+            ></textarea>
+            <label for="problemDesc">Describe your problem...</label>
+          </div>
+          <button type="submit" class="btn submit-btn">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

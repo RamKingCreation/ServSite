@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <title>Login | ServSite</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="TransparentLogo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("servsite-theme") || "system";
+        var isLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var resolved = mode === "dark" || mode === "light" ? mode : (isLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+  <body>
+    <!-- ===== UNIFIED NAVBAR ===== -->
+<header class="header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">S</span>
+      <span>ServSite</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li class="mobile-login"><a href="login.html" class="btn">Login / Sign Up</a></li>
+    </ul>
+
+    <div class="search-container" id="searchContainer">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search services..." aria-label="Search services">
+      <button type="button" class="mobile-search" id="mobileSearch" aria-label="Toggle search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+        <div class="theme-switcher" data-theme-switcher>
+      <button type="button" class="theme-trigger" aria-label="Change theme" aria-expanded="false" title="Theme">
+        <i class="theme-trigger-icon fa-solid fa-desktop"></i>
+      </button>
+      <div class="theme-menu" role="menu" aria-label="Theme options">
+        <button type="button" class="theme-option" data-set-theme="system" role="menuitem">
+          <i class="fa-solid fa-desktop"></i><span>Device Default</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="dark" role="menuitem">
+          <i class="fa-solid fa-moon"></i><span>Dark</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="light" role="menuitem">
+          <i class="fa-solid fa-sun"></i><span>Light</span>
+        </button>
+      </div>
+    </div>
+
+    <a href="login.html" class="btn desktop-btn">Login / Sign Up</a>
+
+    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+    <main class="auth-page-wrap">
+      <div class="container" id="container">
+        <!-- MOBILE TOP HEADER & TAB SWITCHER (Visible only on mobile) -->
+        <div class="mobile-auth-header">
+          <div class="mobile-brand-pill">
+            <span class="mobile-brand-icon">
+              <i class="fa-solid fa-bolt"></i>
+            </span>
+            <div class="mobile-brand-text">
+              <strong>ServSite</strong>
+              <small>Trusted Local Services</small>
+            </div>
+          </div>
+          <div class="mobile-tab-switch" role="tablist">
+            <button
+              type="button"
+              class="mobile-tab-btn active"
+              id="mobileTabSignIn"
+            >
+              Sign In
+            </button>
+            <button type="button" class="mobile-tab-btn" id="mobileTabSignUp">
+              Sign Up
+            </button>
+          </div>
+        </div>
+
+        <!-- SIGN UP -->
+        <div class="form-container sign-up">
+          <form id="signupForm">
+            <h1>Create Account</h1>
+            <div class="social-icons">
+              <a
+                href="#"
+                class="icon social-login-btn"
+                data-provider="Google"
+                aria-label="Continue with Google"
+                title="Continue with Google"
+              >
+                <i class="fa-brands fa-google"></i>
+              </a>
+              <a
+                href="#"
+                class="icon social-login-btn"
+                data-provider="Facebook"
+                aria-label="Continue with Facebook"
+                title="Continue with Facebook"
+              >
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a
+                href="#"
+                class="icon social-login-btn"
+                data-provider="LinkedIn"
+                aria-label="Continue with LinkedIn"
+                title="Continue with LinkedIn"
+              >
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+
+            <span>or use your email for registration</span>
+
+            <input
+              type="text"
+              id="signupName"
+              placeholder="Full Name"
+              required
+            />
+            <input
+              type="email"
+              id="signupEmail"
+              placeholder="Email Address"
+              required
+            />
+
+            <!-- ROLE SELECTION DROPDOWN -->
+            <div class="role-selection-wrapper">
+              <select id="userRole" required>
+                <option value="" disabled selected>Choose a Role</option>
+                <option value="provider">Provider</option>
+                <option value="seeker">Seeker (Customer)</option>
+              </select>
+
+              <!-- PROVIDER SERVICE LIST -->
+              <div
+                class="role-selection-wrapper"
+                id="providerServicesWrapper"
+                style="display: none"
+              >
+                <select id="providerService">
+                  <option value="" disabled selected>
+                    Select Provider Type
+                  </option>
+                  <option value="Doctor">Doctor</option>
+                  <option value="Plumber">Plumber</option>
+                  <option value="Electrician">Electrician</option>
+                  <option value="Tutor">Tutor</option>
+                  <option value="Cleaner">Cleaner</option>
+                  <option value="Mechanic">Mechanic</option>
+                  <option value="Automobile">Automobile</option>
+                  <option value="Make-up Artist">Make-up Artist</option>
+                  <option value="Engineer">Engineer</option>
+                  <option value="Carpenter">Carpenter</option>
+                  <option value="AC Technician">AC Technician</option>
+                  <option value="Painter">Painter</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- PASSWORD FIELD WITH HINT & STRENGTH METER -->
+            <div class="password-box">
+              <input
+                type="password"
+                id="signupPassword"
+                placeholder="Password"
+                required
+              />
+              <i
+                class="fa-solid fa-eye togglePassword"
+                data-target="signupPassword"
+              ></i>
+            </div>
+            <small class="password-hint"
+              >Must contain text, number, and special character.</small
+            >
+
+            <!-- STRENGTH METER -->
+            <div class="strength-container">
+              <div class="strength-bar" id="strengthBar"></div>
+              <span class="strength-text" id="strengthText"></span>
+            </div>
+
+            <button type="submit">Sign Up</button>
+          </form>
+        </div>
+
+        <!-- SIGN IN -->
+        <div class="form-container sign-in">
+          <form id="loginForm">
+            <h1>Sign In</h1>
+            <div class="social-icons">
+              <a
+                href="#"
+                class="icon social-login-btn"
+                data-provider="Google"
+                aria-label="Sign in with Google"
+                title="Sign in with Google"
+              >
+                <i class="fa-brands fa-google"></i>
+              </a>
+              <a
+                href="#"
+                class="icon social-login-btn"
+                data-provider="Facebook"
+                aria-label="Sign in with Facebook"
+                title="Sign in with Facebook"
+              >
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a
+                href="#"
+                class="icon social-login-btn"
+                data-provider="LinkedIn"
+                aria-label="Sign in with LinkedIn"
+                title="Sign in with LinkedIn"
+              >
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+
+            <span>or use your email and password</span>
+
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="Email Address"
+              required
+            />
+
+            <!-- PASSWORD FIELD -->
+            <div class="password-box">
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+              />
+              <i
+                class="fa-solid fa-eye togglePassword"
+                data-target="loginPassword"
+              ></i>
+            </div>
+
+            <div class="forgot-row">
+              <a href="forget.html" class="forgot-link">
+                <i class="fa-solid fa-key"></i> Forgot Password?
+              </a>
+            </div>
+
+            <button type="submit">Sign In</button>
+          </form>
+        </div>
+
+        <!-- TOGGLE PANEL -->
+        <div class="toggle-container">
+          <div class="toggle">
+            <div class="toggel-panel toggle-left">
+              <h1>Welcome Back!</h1>
+              <p>Enter your personal details to use all of site features</p>
+              <button type="button" class="hidden" id="login">Sign In</button>
+            </div>
+            <div class="toggel-panel toggle-right">
+              <h1>Hello Friends!</h1>
+              <p>
+                Register with your personal details to use all of site features
+              </p>
+              <button type="button" class="hidden" id="register">
+                Sign Up
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SOCIAL LOGIN MODAL (Google / Facebook / LinkedIn) -->
+    <div class="social-modal-overlay" id="socialModalOverlay">
+      <div class="social-modal-card">
+        <button
+          type="button"
+          class="social-modal-close"
+          id="closeSocialModal"
+          aria-label="Close"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="social-modal-badge" id="socialModalBadge">
+          <i class="fa-brands fa-google"></i>
+        </div>
+        <h2 id="socialModalTitle">Continue with Google</h2>
+        <p class="social-modal-sub" id="socialModalSub">
+          Choose an account or enter details to continue
+        </p>
+
+        <!-- 1-Tap Saved Account Chooser (like Google Account Picker) -->
+        <div id="savedAccountsList" class="saved-accounts-list"></div>
+
+        <form id="socialAuthForm" class="social-modal-form">
+          <input type="text" id="socialName" placeholder="Full Name" required />
+          <input
+            type="email"
+            id="socialEmail"
+            placeholder="Email Address"
+            required
+          />
+          <select id="socialRole" required>
+            <option value="seeker" selected>
+              Continue as Customer (Seeker)
+            </option>
+            <option value="provider">Continue as Service Provider</option>
+          </select>
+          <select id="socialProviderType" style="display: none">
+            <option value="" disabled selected>Select Provider Type</option>
+            <option value="Doctor">Doctor</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Tutor">Tutor</option>
+            <option value="Cleaner">Cleaner</option>
+            <option value="Engineer">Engineer</option>
+            <option value="Carpenter">Carpenter</option>
+            <option value="AC Technician">AC Technician</option>
+            <option value="Painter">Painter</option>
+          </select>
+          <button type="submit" class="social-submit-btn">Continue</button>
+        </form>
+      </div>
+    </div>
+    <!-- ===== UNIFIED PROFESSIONAL FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">S</span>
+        <span>ServSite</span>
+      </a>
+      <p>Connecting you with verified local professionals for reliable home, personal, and technical services across Bihar and India.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Popular Services</h4>
+      <ul>
+        <li><a href="services.html">Electrician</a></li>
+        <li><a href="services.html">Plumber</a></li>
+        <li><a href="services.html">Carpenter</a></li>
+        <li><a href="services.html">Home Cleaner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact &amp; Legal</h4>
+      <ul>
+        <li><a href="mailto:servsite04@gmail.com">servsite04@gmail.com</a></li>
+        <li><a href="https://wa.me/917070577569" target="_blank" rel="noopener noreferrer">+91 70705 77569</a></li>
+        <li><a href="legal.html">Privacy &amp; Terms</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 ServSite. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="legal.html">Privacy Policy</a>
+      <a href="legal.html#terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+    <script src="login.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

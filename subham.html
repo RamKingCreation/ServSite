@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subham Saurabh | Co-Founder - ServSite</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="TransparentLogo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="member.css">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("servsite-theme") || "system";
+        var isLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var resolved = mode === "dark" || mode === "light" ? mode : (isLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+  <body>
+    <!-- ===== UNIFIED NAVBAR ===== -->
+<header class="header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">S</span>
+      <span>ServSite</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html" class="active-link">About</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li class="mobile-login"><a href="login.html" class="btn">Login / Sign Up</a></li>
+    </ul>
+
+    <div class="search-container" id="searchContainer">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search services..." aria-label="Search services">
+      <button type="button" class="mobile-search" id="mobileSearch" aria-label="Toggle search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+        <div class="theme-switcher" data-theme-switcher>
+      <button type="button" class="theme-trigger" aria-label="Change theme" aria-expanded="false" title="Theme">
+        <i class="theme-trigger-icon fa-solid fa-desktop"></i>
+      </button>
+      <div class="theme-menu" role="menu" aria-label="Theme options">
+        <button type="button" class="theme-option" data-set-theme="system" role="menuitem">
+          <i class="fa-solid fa-desktop"></i><span>Device Default</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="dark" role="menuitem">
+          <i class="fa-solid fa-moon"></i><span>Dark</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="light" role="menuitem">
+          <i class="fa-solid fa-sun"></i><span>Light</span>
+        </button>
+      </div>
+    </div>
+
+    <a href="login.html" class="btn desktop-btn">Login / Sign Up</a>
+
+    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+    <!-- ================= MEMBER HERO ================= -->
+    <section class="member-hero reveal-section">
+      <div class="member-container">
+        <div class="member-image-wrapper">
+          <div class="image-glow-ring">
+            <img src="subham_img.jpg" alt="Subham Saurabh" />
+          </div>
+          <div class="status-pill">
+            <span class="pulse-dot"></span> Building ServSite
+          </div>
+        </div>
+
+        <div class="member-content">
+          <span class="role-badge">
+            <i class="fa-solid fa-server"></i> Co-Founder • Backend Developer
+          </span>
+          <h1>Subham Saurabh</h1>
+          <p class="hero-bio">
+            Co-Founder &amp; Backend Developer at <strong>ServSite</strong>,
+            building core server logic, authentication routes, and user
+            management APIs using Python (Flask) and MySQL.
+          </p>
+
+          <div class="hero-actions">
+            <div class="social-links">
+              <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" title="LinkedIn"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="mailto:contact@servsite.in" title="Email"
+                ><i class="fa-solid fa-envelope"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BENTO GRID: ABOUT & FUTURE GOALS ================= -->
+    <section class="bento-overview reveal-section">
+      <div class="bento-grid">
+        <div class="member-box bento-card">
+          <div class="card-header">
+            <i class="fa-solid fa-user-astronaut"></i>
+            <h2>About Me</h2>
+          </div>
+          <p>
+            I specialize in frontend development, responsive UI design, and
+            creating modern web experiences. My goal is to build platforms that
+            are not only visually attractive but also fast and useful for
+            real-world users.
+          </p>
+          <p>
+            ServSite started as a college project, and my vision is to transform
+            it into a trusted startup platform connecting people with verified
+            local professionals.
+          </p>
+        </div>
+
+        <div class="member-box bento-card highlight-card">
+          <div class="card-header">
+            <i class="fa-solid fa-rocket"></i>
+            <h2>Future Goals</h2>
+          </div>
+          <p>
+            My goal is to become a skilled full-stack software developer and
+            tech entrepreneur. I aim to scale ServSite into a reliable service
+            ecosystem and continue building innovative digital products that
+            simplify everyday life.
+          </p>
+          <div class="goal-tags">
+            <span><i class="fa-solid fa-check"></i> Startup Scaling</span>
+            <span><i class="fa-solid fa-check"></i> Full-Stack Mastery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADVANCED EDUCATION TIMELINE ================= -->
+    <section class="education reveal-section">
+      <div class="section-title">
+        <span>Academic Journey</span>
+        <h2>Education</h2>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Current Degree -->
+        <div class="timeline-item active-edu">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content member-box">
+            <div class="edu-top">
+              <span class="edu-year"
+                ><i class="fa-regular fa-calendar"></i> 2024 – Present</span
+              >
+              <span class="edu-badge">Pursuing</span>
+            </div>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p class="edu-institute">
+              <i class="fa-solid fa-building-columns"></i> MPS Science College,
+              Muzaffarpur (BRABU)
+            </p>
+            <p class="edu-desc">
+              Focusing on Data Structures, Web Technologies, Database Management
+              Systems, and Software Engineering.
+            </p>
+          </div>
+        </div>
+
+        <!-- Template for Adding More Education (e.g., 12th / Certifications) -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content member-box">
+            <div class="edu-top">
+              <span class="edu-year"
+                ><i class="fa-regular fa-calendar"></i> Completed</span
+              >
+              <span class="edu-badge secondary">Higher Secondary</span>
+            </div>
+            <h3>Intermediate (10+2) — Science (Maths)</h3>
+            <p class="edu-institute">
+              <i class="fa-solid fa-school"></i> MPS Science College,
+              Muzaffarpur (BSEB)
+            </p>
+            <p class="edu-desc">
+              Built a strong analytical and logical foundation in Mathematics
+              and Computer fundamentals.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS & CURRENTLY LEARNING ================= -->
+    <section class="skills-wrapper reveal-section">
+      <div class="skills-container">
+        <div class="skill-group member-box">
+          <div class="card-header">
+            <i class="fa-solid fa-layer-group"></i>
+            <h2>Core Skills</h2>
+          </div>
+          <div class="skill-list">
+            <span class="skill-chip"
+              ><i class="fa-brands fa-html5"></i> HTML5</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-css3-alt"></i> CSS3</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-js"></i> JavaScript</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-solid fa-mobile-screen"></i> Responsive Design</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-solid fa-pen-nib"></i> UI/UX Design</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-solid fa-lightbulb"></i> Problem Solving</span
+            >
+          </div>
+        </div>
+
+        <div class="skill-group member-box">
+          <div class="card-header">
+            <i class="fa-solid fa-bolt"></i>
+            <h2>Currently Learning</h2>
+          </div>
+          <div class="skill-list learning-list">
+            <span class="skill-chip"
+              ><i class="fa-brands fa-react"></i> React.js</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-node-js"></i> Node.js</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-solid fa-database"></i> MongoDB</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-java"></i> Java</span
+            >
+            <span class="skill-chip"
+              ><i class="fa-brands fa-git-alt"></i> Git & GitHub</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODERN LISTINGS: ROLE & ACHIEVEMENTS ================= -->
+    <section class="listings-section reveal-section">
+      <div class="listings-grid">
+        <div class="member-box">
+          <div class="card-header">
+            <i class="fa-solid fa-briefcase"></i>
+            <h2>My Role in ServSite</h2>
+          </div>
+          <ul class="modern-list">
+            <li>
+              <div class="list-icon"><i class="fa-brands fa-python"></i></div>
+              <div class="list-text">
+                <strong>Python Flask Backend Architecture</strong>
+                <span
+                  >Structuring Flask routes, blueprints, and server-side
+                  business logic.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon"><i class="fa-solid fa-key"></i></div>
+              <div class="list-text">
+                <strong>Authentication &amp; Session Handling</strong>
+                <span
+                  >Building secure login, registration, and OTP recovery
+                  endpoints in Flask.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon"><i class="fa-solid fa-user-gear"></i></div>
+              <div class="list-text">
+                <strong>User Management APIs</strong>
+                <span
+                  >Handling role-based user profiles and connecting Flask routes
+                  with MySQL.</span
+                >
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="member-box">
+          <div class="card-header">
+            <i class="fa-solid fa-trophy"></i>
+            <h2>Achievements &amp; Milestones</h2>
+          </div>
+          <ul class="modern-list achievement-list">
+            <li>
+              <div class="list-icon"><i class="fa-solid fa-lock"></i></div>
+              <div class="list-text">
+                <strong>Secure Flask Auth Workflow</strong>
+                <span
+                  >Implemented role-based authentication and validation for
+                  Seekers and Providers.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div class="list-icon"><i class="fa-solid fa-handshake"></i></div>
+              <div class="list-text">
+                <strong>Co-Founder Technical Leadership</strong>
+                <span
+                  >Coordinated backend Flask integration with the HTML/JS
+                  frontend and MySQL DB.</span
+                >
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIFIED PROFESSIONAL FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">S</span>
+        <span>ServSite</span>
+      </a>
+      <p>Connecting you with verified local professionals for reliable home, personal, and technical services across Bihar and India.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Popular Services</h4>
+      <ul>
+        <li><a href="services.html">Electrician</a></li>
+        <li><a href="services.html">Plumber</a></li>
+        <li><a href="services.html">Carpenter</a></li>
+        <li><a href="services.html">Home Cleaner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact &amp; Legal</h4>
+      <ul>
+        <li><a href="mailto:servsite04@gmail.com">servsite04@gmail.com</a></li>
+        <li><a href="https://wa.me/917070577569" target="_blank" rel="noopener noreferrer">+91 70705 77569</a></li>
+        <li><a href="legal.html">Privacy &amp; Terms</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 ServSite. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="legal.html">Privacy Policy</a>
+      <a href="legal.html#terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+    <script src="script.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

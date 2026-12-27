@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="TransparentLogo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="about.css">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("servsite-theme") || "system";
+        var isLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var resolved = mode === "dark" || mode === "light" ? mode : (isLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+  <body>
+    <!-- ===== UNIFIED NAVBAR ===== -->
+<header class="header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">S</span>
+      <span>ServSite</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html" class="active-link">About</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li class="mobile-login"><a href="login.html" class="btn">Login / Sign Up</a></li>
+    </ul>
+
+    <div class="search-container" id="searchContainer">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search services..." aria-label="Search services">
+      <button type="button" class="mobile-search" id="mobileSearch" aria-label="Toggle search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+        <div class="theme-switcher" data-theme-switcher>
+      <button type="button" class="theme-trigger" aria-label="Change theme" aria-expanded="false" title="Theme">
+        <i class="theme-trigger-icon fa-solid fa-desktop"></i>
+      </button>
+      <div class="theme-menu" role="menu" aria-label="Theme options">
+        <button type="button" class="theme-option" data-set-theme="system" role="menuitem">
+          <i class="fa-solid fa-desktop"></i><span>Device Default</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="dark" role="menuitem">
+          <i class="fa-solid fa-moon"></i><span>Dark</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="light" role="menuitem">
+          <i class="fa-solid fa-sun"></i><span>Light</span>
+        </button>
+      </div>
+    </div>
+
+    <a href="login.html" class="btn desktop-btn">Login / Sign Up</a>
+
+    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+    <!-- About Section -->
+    <section class="about">
+      <div class="about-container">
+        <div class="about-text">
+          <h1>About Us <span class="brand-accent">ServSite</span></h1>
+          <p>ServSite is a simple and helpful local service website that connects people with trusted workers and professionals near them, such as Plumbers, Electricians, Doctors, Tutors, Mechanics, Cleaners, Automobile experts, and Make-up Artists. To use it, a user searches for the service they need, enters or detects their address using GPS, and books a service in a few clicks. Customers get their own dashboard to track every booking in four easy steps—from booked to completed—and can also chat or call safely. Service Providers get a separate dashboard where they verify their identity using documents or Aadhaar with OTP before accepting customer jobs. If a user forgets their password, they can easily recover their account using Mobile or Email OTP, or contact support directly on WhatsApp. This project is built by a team of 6 BCA students.
+          </p>
+          <p>
+            We are a group of students who believe that student life is not only
+            about exams and grades, but also about personal growth, skills, and
+            real-life learning. Along with our classmates, we started this
+            platform to focus on overall development during student life. Our
+            goal is to help students improve their knowledge, confidence,
+            creativity, and practical skills. We want to create a space where
+            students can learn together, share ideas, support each other, and
+            grow as better individuals. Through this website, we aim to motivate
+            students to think beyond the classroom, explore new opportunities,
+            and prepare themselves for the future. We believe that learning with
+            friends makes the journey more meaningful and enjoyable.
+          </p>
+          <p>
+            With creativity, collaboration, and innovation at our core, we turn
+            ideas into reality.
+          </p>
+        </div>
+
+        <div class="about-image">
+          <img src="logo.png" alt="About our company" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OUR MISSION ================= -->
+    <section class="mission">
+      <div class="mission-container">
+        <div class="mission-card">
+          <h2>Our Mission</h2>
+          <p>
+            Our mission is to simplify access to trusted local services through
+            technology and create a platform where users can easily connect with
+            reliable professionals anytime and anywhere.
+          </p>
+        </div>
+
+        <div class="mission-card">
+          <h2>Our Vision</h2>
+          <p>
+            We aim to build a smart digital ecosystem that empowers users with
+            fast, secure, and efficient service booking solutions while
+            supporting local service providers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY WE BUILT THIS PROJECT ================= -->
+
+    <section class="project-story">
+      <div class="story-container">
+        <div class="story-content">
+          <h2>Why We Built ServSite?</h2>
+
+          <p>
+            In daily life, people often struggle to find trusted local services
+            quickly. Whether it is a doctor, plumber, electrician, tutor, or
+            mechanic, finding reliable professionals at the right time can be
+            difficult and time-consuming.
+          </p>
+
+          <p>
+            As students, we wanted to solve this real-life problem by creating a
+            smart and user-friendly platform where users can search, connect,
+            and book trusted services easily from one place.
+          </p>
+
+          <p>
+            ServSite was created with the vision of making local services more
+            accessible, secure, and efficient using modern web technologies and
+            responsive user experience design.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST PROMISE ================= -->
+<section class="trust-section">
+    <h2>
+        Why Users Trust ServSite
+    </h2>
+    <div class="trust-container">
+        <!-- CARD -->
+        <div class="trust-card">
+            <div class="trust-icon">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3>
+                Verified Services
+            </h3>
+            <p>
+                We aim to connect users
+                with trusted and verified
+                local professionals.
+            </p>
+        </div>
+        <!-- CARD -->
+        <div class="trust-card">
+            <div class="trust-icon">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3>
+                Fast Booking
+            </h3>
+            <p>
+                Easily search and book
+                services within seconds
+                using our smart platform.
+            </p>
+        </div>
+        <!-- CARD -->
+        <div class="trust-card">
+            <div class="trust-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>
+                Secure Experience
+            </h3>
+            <p>
+                Our platform focuses on
+                providing safe and reliable
+                user experiences.
+            </p>
+        </div>
+
+        <!-- CARD -->
+        <div class="trust-card">
+            <div class="trust-icon">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3>
+                User Support
+            </h3>
+
+            <p>
+                We are committed to helping
+                users with better support
+                and communication.
+            </p>
+        </div>
+    </div>
+</section>
+
+    <!-- Team Section -->
+    <section class="team">
+      <h2>Meet Our Team</h2>
+      <div class="team-container">
+
+        <a href="subham.html" class="team-link">
+          <div class="team-member" >
+            <img src="subham_img.jpg" alt="subham" />
+            <h3>Subham Saurabh</h3>
+            <p class="role">Co-Founder & Developer</p>
+            <p>Full-stack developer who loves clean code.</p>
+          </div>
+        </a>
+
+        <!-- <div class="team-member">
+                <img src="krishna.jpeg" alt="Team Member 3">
+                <h3>Krishna Pandey</h3>
+                <p class="role">UI/UX Designer</p>
+                <p>Creative designer focused on user experience.</p>
+        </div> -->
+
+        <a href="astuti.html" class="team-link">
+          <div class="team-member" >
+            <img src="ASTUTI_IMG.jpeg" alt="astuti" />
+            <h3>Astuti Thakur</h3>
+            <p class="role">Content Creator & Strategist</p>
+            <p>Control All SEO, Descriptions & Captions.</p>
+          </div>
+        </a>
+
+        <a href="tannu.html" class="team-link">
+          <div class="team-member" >
+            <img src="tannu_imgg.jpg" alt="tannu" />
+            <h3>Tannu Priya</h3>
+            <p class="role">Social Media Operations</p>
+            <p>Manage all Social Media Platforms.</p>
+          </div>
+        </a>
+        
+        <a href="nidhi.html" class="team-link">
+          <div class="team-member">
+            <img src="NIDHI IMAGE.jpeg" alt="nidhi" />
+            <h3>Nidhi Kiran</h3>
+            <p class="role">Online Business outreach Manager</p>
+            <p>Customer Related issues.</p>
+          </div>
+        </a>
+        
+        <a href="suhani.html" class="team-link">
+          <div class="team-member" >
+            <img src="suhani.jpeg" alt="suhani" />
+            <h3>Suhani Gunja</h3>
+            <p class="role">Community Manager</p>
+            <p>Digitally Manage the Users.</p>
+          </div>
+        </a>
+        
+        <a href="ram.html" class="team-link">
+          <div class="team-member">
+            <img src="ram_image.jpeg" alt="Ram Kumar">
+            <h3> Ram Kumar</h3>
+            <p class="role">Founder & Developer</p>
+            <p>Visionary leader with a passion for innovation.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== UNIFIED PROFESSIONAL FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">S</span>
+        <span>ServSite</span>
+      </a>
+      <p>Connecting you with verified local professionals for reliable home, personal, and technical services across Bihar and India.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Popular Services</h4>
+      <ul>
+        <li><a href="services.html">Electrician</a></li>
+        <li><a href="services.html">Plumber</a></li>
+        <li><a href="services.html">Carpenter</a></li>
+        <li><a href="services.html">Home Cleaner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact &amp; Legal</h4>
+      <ul>
+        <li><a href="mailto:servsite04@gmail.com">servsite04@gmail.com</a></li>
+        <li><a href="https://wa.me/917070577569" target="_blank" rel="noopener noreferrer">+91 70705 77569</a></li>
+        <li><a href="legal.html">Privacy &amp; Terms</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 ServSite. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="legal.html">Privacy Policy</a>
+      <a href="legal.html#terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+    <script src="script.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

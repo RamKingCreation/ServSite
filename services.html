@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services &amp; Providers | ServSite</title>
+    <!-- -->
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="TransparentLogo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="services.css">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("servsite-theme") || "system";
+        var isLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var resolved = mode === "dark" || mode === "light" ? mode : (isLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-mode", mode);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+  <body>
+    <!-- ===== UNIFIED NAVBAR ===== -->
+<header class="header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">S</span>
+      <span>ServSite</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active-link">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li class="mobile-login"><a href="login.html" class="btn">Login / Sign Up</a></li>
+    </ul>
+
+    <div class="search-container" id="searchContainer">
+      <input type="text" class="search-box" id="searchInput" placeholder="Search services..." aria-label="Search services">
+      <button type="button" class="mobile-search" id="mobileSearch" aria-label="Toggle search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+        <div class="theme-switcher" data-theme-switcher>
+      <button type="button" class="theme-trigger" aria-label="Change theme" aria-expanded="false" title="Theme">
+        <i class="theme-trigger-icon fa-solid fa-desktop"></i>
+      </button>
+      <div class="theme-menu" role="menu" aria-label="Theme options">
+        <button type="button" class="theme-option" data-set-theme="system" role="menuitem">
+          <i class="fa-solid fa-desktop"></i><span>Device Default</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="dark" role="menuitem">
+          <i class="fa-solid fa-moon"></i><span>Dark</span>
+        </button>
+        <button type="button" class="theme-option" data-set-theme="light" role="menuitem">
+          <i class="fa-solid fa-sun"></i><span>Light</span>
+        </button>
+      </div>
+    </div>
+
+    <a href="login.html" class="btn desktop-btn">Login / Sign Up</a>
+
+    <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+    <!-- ================= COMPACT HERO ================= -->
+    <section class="services-hero">
+      <div class="container hero-inner">
+        <span class="pill-tag">
+          <i class="fa-solid fa-shield-halved"></i> Verified Local Providers • 42+ Services
+        </span>
+        <h1>Explore All <span>Services &amp; Providers</span></h1>
+        <p class="hero-sub">
+          Browse trusted local professionals by category or view everyone together in one place.
+          Check ratings, starting prices, and book instantly with GPS location.
+        </p>
+
+        <!-- Big Hero Search Bar -->
+        <div class="hero-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="heroSearchInput"
+            placeholder="Try Plumber, Doctor, Bridal Makeup, AC Repair, Tutor..."
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="quick-stats">
+          <div class="qstat"><strong id="statTotalServices">42</strong><span>Services</span></div>
+          <div class="qstat"><strong>8</strong><span>Categories</span></div>
+          <div class="qstat"><strong id="statAvailableNow">0</strong><span>Available Now</span></div>
+          <div class="qstat"><strong>4.8★</strong><span>Avg Rating</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTROLS BAR ================= -->
+    <section class="controls-section">
+      <div class="container">
+        <!-- Category Chips -->
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Service categories"></div>
+
+        <!-- Secondary Toolbar: Count, Filters, Sort, View Toggle -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <p class="result-count" id="resultCount">Showing all 42 services</p>
+            <button type="button" class="toggle-chip" id="availableOnlyBtn">
+              <span class="dot-live"></span> Available Now
+            </button>
+            <button type="button" class="toggle-chip" id="savedOnlyBtn">
+              <i class="fa-regular fa-heart"></i> Saved (<span id="savedCount">0</span>)
+            </button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="sort-wrap">
+              <label for="sortSelect"><i class="fa-solid fa-arrow-up-wide-short"></i></label>
+              <select id="sortSelect" aria-label="Sort services">
+                <option value="featured">Sort: Featured</option>
+                <option value="rating">Highest Rated</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="popular">Most Booked</option>
+              </select>
+            </div>
+
+            <div class="view-switch" role="group" aria-label="View mode">
+              <button
+                type="button"
+                class="view-btn active"
+                id="viewAllBtn"
+                data-view="grid"
+                title="View All Together"
+              >
+                <i class="fa-solid fa-grip"></i> <span>All Grid</span>
+              </button>
+              <button
+                type="button"
+                class="view-btn"
+                id="viewCategoryBtn"
+                data-view="grouped"
+                title="Group by Category"
+              >
+                <i class="fa-solid fa-layer-group"></i> <span>By Category</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROVIDERS / SERVICES DIRECTORY ================= -->
+    <main class="directory-section">
+      <div class="container" id="directoryContainer"></div>
+    </main>
+
+    <!-- ================= HOW BOOKING WORKS ================= -->
+    <section class="how-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>How <span>Booking Works</span></h2>
+          <p>Three quick steps to get verified help at your doorstep</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+            <h3>Choose Provider</h3>
+            <p>Filter by category, compare ratings &amp; prices, and pick the best local expert.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+            <h3>Book with GPS</h3>
+            <p>Use the instant booking form with automatic GPS address detection.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Track in Dashboard</h3>
+            <p>Follow your request from Booked to Completed right inside your Customer Dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNIFIED PROFESSIONAL FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">S</span>
+        <span>ServSite</span>
+      </a>
+      <p>Connecting you with verified local professionals for reliable home, personal, and technical services across Bihar and India.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Popular Services</h4>
+      <ul>
+        <li><a href="services.html">Electrician</a></li>
+        <li><a href="services.html">Plumber</a></li>
+        <li><a href="services.html">Carpenter</a></li>
+        <li><a href="services.html">Home Cleaner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact &amp; Legal</h4>
+      <ul>
+        <li><a href="mailto:servsite04@gmail.com">servsite04@gmail.com</a></li>
+        <li><a href="https://wa.me/917070577569" target="_blank" rel="noopener noreferrer">+91 70705 77569</a></li>
+        <li><a href="legal.html">Privacy &amp; Terms</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 ServSite. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="legal.html">Privacy Policy</a>
+      <a href="legal.html#terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+    <!-- ================= PROVIDER QUICK VIEW MODAL (Closed by default) ================= -->
+    <div class="detail-modal" id="detailModal" aria-hidden="true">
+      <div class="detail-box">
+        <button type="button" class="close-modal" id="closeDetailModal" aria-label="Close details">
+          &times;
+        </button>
+        <div id="detailContent"></div>
+      </div>
+    </div>
+
+    <!-- ================= BOOKING MODAL (Same as index.html, Closed by default) ================= -->
+    <div class="booking-modal" id="bookingModal" aria-hidden="true">
+      <div class="booking-box">
+        <span class="close-modal" id="closeModal" role="button" tabindex="0" aria-label="Close modal">&times;</span>
+        <span class="booking-badge" id="bookingBadge">Instant Request</span>
+        <h2 id="bookingTitle">Book Service</h2>
+        <p class="booking-sub" id="bookingSub">
+          Fill in your details and we will connect you with the verified provider shortly.
+        </p>
+
+        <form id="bookingForm">
+          <div class="input-group">
+            <input type="text" id="bookingName" placeholder=" " required />
+            <label for="bookingName">Enter Your Name</label>
+          </div>
+
+          <div class="input-group">
+            <input
+              type="tel"
+              id="bookingPhone"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              placeholder=" "
+              required
+            />
+            <label for="bookingPhone">Enter Mobile Number</label>
+          </div>
+
+          <div class="location-group">
+            <div class="input-group" style="flex: 1; margin-bottom: 0">
+              <input type="text" id="userLocation" placeholder=" " required />
+              <label for="userLocation">Your Location</label>
+            </div>
+            <button
+              type="button"
+              id="gpsBtn"
+              class="gps-btn"
+              title="Use Current Location"
+              aria-label="Detect current location"
+            >
+              <i class="fa-solid fa-location-dot"></i>
+            </button>
+          </div>
+
+          <div class="two-col-group">
+            <div class="input-group" style="margin-bottom: 0">
+              <input type="date" id="bookingDate" placeholder=" " />
+              <label for="bookingDate" class="static-label">Preferred Date</label>
+            </div>
+            <div class="input-group" style="margin-bottom: 0">
+              <select id="bookingSlot" aria-label="Preferred time slot">
+                <option value="As soon as possible">ASAP (Fastest)</option>
+                <option value="Morning (9 AM - 12 PM)">Morning (9–12)</option>
+                <option value="Afternoon (12 PM - 4 PM)">Afternoon (12–4)</option>
+                <option value="Evening (4 PM - 8 PM)">Evening (4–8)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <textarea id="problemDesc" rows="3" placeholder=" " required></textarea>
+            <label for="problemDesc">Describe your problem...</label>
+          </div>
+
+          <button type="submit" class="btn submit-btn">
+            <i class="fa-solid fa-calendar-check"></i> Confirm Booking
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="services.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>
